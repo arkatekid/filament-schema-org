@@ -16,7 +16,7 @@
 >
     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-2">
         <span class="text-xs font-semibold uppercase tracking-wide text-gray-300">
-            Live JSON-LD @graph Preview
+            {{ __('filament-schema-org::schema-org.preview.title') }}
         </span>
 
         <div class="flex items-center gap-2">
@@ -25,8 +25,8 @@
                 x-on:click="copy()"
                 class="inline-flex items-center rounded-md bg-white/10 px-2.5 py-1 text-xs font-medium text-white transition hover:bg-white/20"
             >
-                <span x-show="!copied">Copy JSON-LD</span>
-                <span x-show="copied" x-cloak>Copied!</span>
+                <span x-show="!copied">{{ __('filament-schema-org::schema-org.preview.copy') }}</span>
+                <span x-show="copied" x-cloak>{{ __('filament-schema-org::schema-org.preview.copied') }}</span>
             </button>
 
             <a
@@ -35,7 +35,7 @@
                 rel="noopener noreferrer"
                 class="inline-flex items-center rounded-md bg-primary-600 px-2.5 py-1 text-xs font-medium text-white transition hover:bg-primary-500"
             >
-                Google Rich Results Test
+                {{ __('filament-schema-org::schema-org.preview.google_test') }}
             </a>
         </div>
     </div>

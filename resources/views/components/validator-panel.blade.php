@@ -16,7 +16,7 @@
     <div class="rounded-lg border border-gray-200 bg-gray-50 p-4 dark:border-white/10 dark:bg-white/5">
         <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-semibold uppercase tracking-wide text-gray-600 dark:text-gray-300">
-                Rich Results Validator
+                {{ __('filament-schema-org::schema-org.validator.title') }}
             </span>
             <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ring-1 ring-inset {{ $badgeClasses }}">
                 {{ $result->summaryLabel() }}
@@ -25,20 +25,20 @@
 
         @if ($result->isValid())
             <p class="mt-2 text-xs text-emerald-700 dark:text-emerald-400">
-                Ready for Google Rich Results. All required and recommended fields are filled.
+                {{ __('filament-schema-org::schema-org.validator.ready') }}
             </p>
         @else
             <ul class="mt-2 space-y-1 text-xs">
                 @foreach ($result->errors as $issue)
                     <li class="flex items-start gap-2 text-rose-700 dark:text-rose-400">
-                        <span class="font-semibold">[Error]</span>
+                        <span class="font-semibold">{{ __('filament-schema-org::schema-org.validator.error_tag') }}</span>
                         <span>{{ $issue->message }}</span>
                     </li>
                 @endforeach
 
                 @foreach ($result->warnings as $issue)
                     <li class="flex items-start gap-2 text-amber-700 dark:text-amber-400">
-                        <span class="font-semibold">[Warning]</span>
+                        <span class="font-semibold">{{ __('filament-schema-org::schema-org.validator.warning_tag') }}</span>
                         <span>{{ $issue->message }}</span>
                     </li>
                 @endforeach
