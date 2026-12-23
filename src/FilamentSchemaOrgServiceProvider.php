@@ -12,6 +12,7 @@ use Arkatek\FilamentSchemaOrg\Registry\SchemaRegistry;
 use Arkatek\FilamentSchemaOrg\Support\SchemaHydrator;
 use Arkatek\FilamentSchemaOrg\Testing\TestsFilamentSchemaOrg;
 use Arkatek\FilamentSchemaOrg\Validation\RichResultsValidator;
+use Arkatek\FilamentSchemaOrg\View\Components\Head;
 use Filament\Support\Assets\AlpineComponent;
 use Filament\Support\Assets\Asset;
 use Filament\Support\Assets\Css;
@@ -19,6 +20,7 @@ use Filament\Support\Assets\Js;
 use Filament\Support\Facades\FilamentAsset;
 use Filament\Support\Facades\FilamentIcon;
 use Illuminate\Filesystem\Filesystem;
+use Illuminate\Support\Facades\Blade;
 use Livewire\Features\SupportTesting\Testable;
 use Spatie\LaravelPackageTools\Commands\InstallCommand;
 use Spatie\LaravelPackageTools\Package;
@@ -84,6 +86,14 @@ class FilamentSchemaOrgServiceProvider extends PackageServiceProvider
     public function packageBooted(): void
     {
         SchemaMarkup::observe(SchemaMarkupObserver::class);
+
+        Blade::component('filament-schema-org::head', Head::class);
+
+        Blade::directive('filamentSchemaOrg', function (string $expression): string {
+            $args = trim($expression) !== '' ? $expression : 'null';
+
+            return '<?php echo app(\\' . SchemaGraphCompiler::class . "::class)->compileToScript({$args}); ?>";
+        });
 
         // Asset Registration
         FilamentAsset::register(
