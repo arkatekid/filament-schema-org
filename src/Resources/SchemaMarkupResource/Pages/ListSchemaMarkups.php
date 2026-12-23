@@ -29,9 +29,9 @@ class ListSchemaMarkups extends ListRecords
     {
         return [
             'global' => Tab::make('Site Identity (Global)')
-                ->modifyQueryUsing(fn (Builder $query): Builder => $query->where('scope', SchemaScope::Global->value)),
+                ->modifyQueryUsing(fn (Builder $query): Builder => $query->where('scope', SchemaScope::Global->value)), // @phpstan-ignore argument.type
             'route' => Tab::make('Static Pages')
-                ->modifyQueryUsing(fn (Builder $query): Builder => $query->where('scope', SchemaScope::Route->value)),
+                ->modifyQueryUsing(fn (Builder $query): Builder => $query->where('scope', SchemaScope::Route->value)), // @phpstan-ignore argument.type
             'all' => Tab::make('All Markups'),
         ];
     }

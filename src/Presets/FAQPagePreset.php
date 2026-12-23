@@ -45,13 +45,18 @@ class FAQPagePreset extends AbstractSchemaPreset
     {
         return [
             Repeater::make('questions')
-                ->label('Questions & Answers')
+                ->label(__('filament-schema-org::schema-org.presets.faq.questions.label'))
+                ->helperText(__('filament-schema-org::schema-org.presets.faq.questions.helper'))
                 ->schema([
                     TextInput::make('question')
-                        ->label('Question')
+                        ->label(__('filament-schema-org::schema-org.presets.faq.question.label'))
+                        ->placeholder(__('filament-schema-org::schema-org.presets.faq.question.placeholder'))
+                        ->helperText(__('filament-schema-org::schema-org.presets.faq.question.helper'))
                         ->required(),
                     Textarea::make('answer')
-                        ->label('Answer')
+                        ->label(__('filament-schema-org::schema-org.presets.faq.answer.label'))
+                        ->placeholder(__('filament-schema-org::schema-org.presets.faq.answer.placeholder'))
+                        ->helperText(__('filament-schema-org::schema-org.presets.faq.answer.helper'))
                         ->required()
                         ->rows(3),
                 ])

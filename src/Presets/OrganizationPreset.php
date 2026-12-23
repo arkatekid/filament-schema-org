@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Arkatek\FilamentSchemaOrg\Presets;
 
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\TextInput;
 use Spatie\SchemaOrg\Schema;
@@ -40,27 +41,47 @@ class OrganizationPreset extends AbstractSchemaPreset
     {
         return [
             TextInput::make('name')
-                ->label('Organization Name')
+                ->label(__('filament-schema-org::schema-org.presets.organization.name.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.organization.name.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.organization.name.helper'))
                 ->required()
                 ->maxLength(255),
             TextInput::make('url')
-                ->label('Website URL')
+                ->label(__('filament-schema-org::schema-org.presets.organization.url.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.organization.url.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.organization.url.helper'))
                 ->url()
                 ->required(),
             TextInput::make('logo')
-                ->label('Logo URL')
+                ->label(__('filament-schema-org::schema-org.presets.organization.logo.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.organization.logo.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.organization.logo.helper'))
                 ->url(),
             TagsInput::make('sameAs')
-                ->label('Social Profiles (sameAs)')
-                ->placeholder('https://github.com/arkatekid'),
+                ->label(__('filament-schema-org::schema-org.presets.organization.sameAs.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.organization.sameAs.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.organization.sameAs.helper'))
+                ->splitKeys(['Tab', ',']),
             TextInput::make('contact_telephone')
-                ->label('Contact Telephone')
+                ->label(__('filament-schema-org::schema-org.presets.organization.contact_telephone.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.organization.contact_telephone.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.organization.contact_telephone.helper'))
                 ->tel(),
-            TextInput::make('contact_type')
-                ->label('Contact Type')
+            Select::make('contact_type')
+                ->label(__('filament-schema-org::schema-org.presets.organization.contact_type.label'))
+                ->helperText(__('filament-schema-org::schema-org.presets.organization.contact_type.helper'))
+                ->options([
+                    'customer service' => __('filament-schema-org::schema-org.presets.organization.contact_type.options.customer service'),
+                    'technical support' => __('filament-schema-org::schema-org.presets.organization.contact_type.options.technical support'),
+                    'sales' => __('filament-schema-org::schema-org.presets.organization.contact_type.options.sales'),
+                    'billing support' => __('filament-schema-org::schema-org.presets.organization.contact_type.options.billing support'),
+                    'reservations' => __('filament-schema-org::schema-org.presets.organization.contact_type.options.reservations'),
+                ])
                 ->default('customer service'),
             TextInput::make('contact_email')
-                ->label('Contact Email')
+                ->label(__('filament-schema-org::schema-org.presets.organization.contact_email.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.organization.contact_email.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.organization.contact_email.helper'))
                 ->email(),
         ];
     }
@@ -85,15 +106,10 @@ class OrganizationPreset extends AbstractSchemaPreset
             $organization->logo($logo);
         }
 
-        if (isset($payload['sameAs']) && is_array($payload['sameAs'])) {
-            $sameAs = array_values(array_filter(
-                $payload['sameAs'],
-                fn (mixed $item): bool => is_string($item) && trim($item) !== '',
-            ));
+        $sameAs = self::stringListValue($payload, 'sameAs');
 
-            if ($sameAs !== []) {
-                $organization->sameAs($sameAs);
-            }
+        if ($sameAs !== []) {
+            $organization->sameAs($sameAs);
         }
 
         if (isset($payload['contactPoint']) && is_array($payload['contactPoint'])) {

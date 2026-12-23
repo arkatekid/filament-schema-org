@@ -44,13 +44,18 @@ class BreadcrumbListPreset extends AbstractSchemaPreset
     {
         return [
             Repeater::make('items')
-                ->label('Breadcrumb Items')
+                ->label(__('filament-schema-org::schema-org.presets.breadcrumb.items.label'))
+                ->helperText(__('filament-schema-org::schema-org.presets.breadcrumb.items.helper'))
                 ->schema([
                     TextInput::make('name')
-                        ->label('Label')
+                        ->label(__('filament-schema-org::schema-org.presets.breadcrumb.name.label'))
+                        ->placeholder(__('filament-schema-org::schema-org.presets.breadcrumb.name.placeholder'))
+                        ->helperText(__('filament-schema-org::schema-org.presets.breadcrumb.name.helper'))
                         ->required(),
                     TextInput::make('url')
-                        ->label('URL')
+                        ->label(__('filament-schema-org::schema-org.presets.breadcrumb.url.label'))
+                        ->placeholder(__('filament-schema-org::schema-org.presets.breadcrumb.url.placeholder'))
+                        ->helperText(__('filament-schema-org::schema-org.presets.breadcrumb.url.helper'))
                         ->url(),
                 ])
                 ->reorderable()

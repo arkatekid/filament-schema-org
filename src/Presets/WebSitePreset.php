@@ -48,21 +48,30 @@ class WebSitePreset extends AbstractSchemaPreset
     {
         return [
             TextInput::make('name')
-                ->label('Site Name')
+                ->label(__('filament-schema-org::schema-org.presets.website.name.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.website.name.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.website.name.helper'))
                 ->required()
                 ->maxLength(255),
             TextInput::make('url')
-                ->label('Site URL')
+                ->label(__('filament-schema-org::schema-org.presets.website.url.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.website.url.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.website.url.helper'))
                 ->url()
                 ->required(),
             TextInput::make('alternate_name')
-                ->label('Alternate Name'),
+                ->label(__('filament-schema-org::schema-org.presets.website.alternate_name.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.website.alternate_name.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.website.alternate_name.helper')),
             TextInput::make('search_url_template')
-                ->label('Search URL Template')
-                ->url()
-                ->placeholder('https://example.com/search?q={search_term_string}'),
+                ->label(__('filament-schema-org::schema-org.presets.website.search_url_template.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.website.search_url_template.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.website.search_url_template.helper'))
+                ->url(),
             TextInput::make('search_query_input')
-                ->label('Query Input Spec')
+                ->label(__('filament-schema-org::schema-org.presets.website.search_query_input.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.website.search_query_input.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.website.search_query_input.helper'))
                 ->default('required name=search_term_string'),
         ];
     }

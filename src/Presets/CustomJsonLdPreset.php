@@ -35,7 +35,8 @@ class CustomJsonLdPreset extends AbstractSchemaPreset
     {
         return [
             CodeEditor::make('json')
-                ->label('JSON-LD Payload')
+                ->label(__('filament-schema-org::schema-org.presets.custom_json_ld.json.label'))
+                ->helperText(__('filament-schema-org::schema-org.presets.custom_json_ld.json.helper'))
                 ->language(Language::Json)
                 ->required()
                 ->rule('json'),

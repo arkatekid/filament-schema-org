@@ -7,6 +7,7 @@ namespace Arkatek\FilamentSchemaOrg\Presets;
 use Arkatek\FilamentSchemaOrg\Enums\SchemaScope;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Spatie\SchemaOrg\Schema;
@@ -58,7 +59,8 @@ class ArticlePreset extends AbstractSchemaPreset
     {
         return [
             Select::make('article_type')
-                ->label('Article Type')
+                ->label(__('filament-schema-org::schema-org.presets.article.article_type.label'))
+                ->helperText(__('filament-schema-org::schema-org.presets.article.article_type.helper'))
                 ->options([
                     'Article' => 'Article',
                     'BlogPosting' => 'BlogPosting',
@@ -67,25 +69,39 @@ class ArticlePreset extends AbstractSchemaPreset
                 ->default('Article')
                 ->required(),
             TextInput::make('headline')
-                ->label('Headline')
+                ->label(__('filament-schema-org::schema-org.presets.article.headline.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.article.headline.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.article.headline.helper'))
                 ->required()
                 ->maxLength(255),
             Textarea::make('description')
-                ->label('Description')
+                ->label(__('filament-schema-org::schema-org.presets.article.description.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.article.description.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.article.description.helper'))
                 ->rows(3),
-            TextInput::make('image')
-                ->label('Featured Image URL')
-                ->url(),
+            TagsInput::make('image')
+                ->label(__('filament-schema-org::schema-org.presets.article.image.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.article.image.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.article.image.helper'))
+                ->splitKeys(['Tab', ',']),
             TextInput::make('author_name')
-                ->label('Author Name')
+                ->label(__('filament-schema-org::schema-org.presets.article.author_name.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.article.author_name.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.article.author_name.helper'))
                 ->required(),
             TextInput::make('author_url')
-                ->label('Author URL')
+                ->label(__('filament-schema-org::schema-org.presets.article.author_url.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.article.author_url.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.article.author_url.helper'))
                 ->url(),
             DateTimePicker::make('date_published')
-                ->label('Date Published'),
+                ->label(__('filament-schema-org::schema-org.presets.article.date_published.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.article.date_published.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.article.date_published.helper')),
             DateTimePicker::make('date_modified')
-                ->label('Date Modified'),
+                ->label(__('filament-schema-org::schema-org.presets.article.date_modified.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.article.date_modified.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.article.date_modified.helper')),
         ];
     }
 
@@ -111,8 +127,10 @@ class ArticlePreset extends AbstractSchemaPreset
             $article->description($description);
         }
 
-        if (isset($payload['image']) && (is_string($payload['image']) || is_array($payload['image']))) {
-            $article->setProperty('image', $payload['image']);
+        $images = self::stringListValue($payload, 'image');
+
+        if ($images !== []) {
+            $article->setProperty('image', count($images) === 1 ? $images[0] : $images);
         }
 
         if (isset($payload['author']) && is_array($payload['author'])) {

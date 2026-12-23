@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Arkatek\FilamentSchemaOrg\Presets;
 
 use Arkatek\FilamentSchemaOrg\Enums\SchemaScope;
+use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Spatie\SchemaOrg\Schema;
@@ -56,27 +57,43 @@ class ServicePreset extends AbstractSchemaPreset
     {
         return [
             TextInput::make('name')
-                ->label('Service Name')
+                ->label(__('filament-schema-org::schema-org.presets.service.name.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.service.name.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.service.name.helper'))
                 ->required()
                 ->maxLength(255),
             TextInput::make('service_type')
-                ->label('Service Type'),
+                ->label(__('filament-schema-org::schema-org.presets.service.service_type.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.service.service_type.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.service.service_type.helper')),
             Textarea::make('description')
-                ->label('Description')
+                ->label(__('filament-schema-org::schema-org.presets.service.description.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.service.description.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.service.description.helper'))
                 ->rows(3),
             TextInput::make('provider_name')
-                ->label('Provider Name'),
+                ->label(__('filament-schema-org::schema-org.presets.service.provider_name.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.service.provider_name.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.service.provider_name.helper')),
             TextInput::make('provider_url')
-                ->label('Provider URL')
+                ->label(__('filament-schema-org::schema-org.presets.service.provider_url.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.service.provider_url.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.service.provider_url.helper'))
                 ->url(),
-            TextInput::make('area_served')
-                ->label('Area Served')
-                ->placeholder('Indonesia'),
+            TagsInput::make('area_served')
+                ->label(__('filament-schema-org::schema-org.presets.service.area_served.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.service.area_served.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.service.area_served.helper'))
+                ->splitKeys(['Tab', ',']),
             TextInput::make('price')
-                ->label('Starting Price')
+                ->label(__('filament-schema-org::schema-org.presets.service.price.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.service.price.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.service.price.helper'))
                 ->numeric(),
             TextInput::make('currency')
-                ->label('Currency')
+                ->label(__('filament-schema-org::schema-org.presets.service.currency.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.service.currency.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.service.currency.helper'))
                 ->default('IDR')
                 ->maxLength(3),
         ];
@@ -102,8 +119,10 @@ class ServicePreset extends AbstractSchemaPreset
             $service->description($description);
         }
 
-        if (($areaServed = self::stringValue($payload, 'area_served', 'areaServed')) !== null) {
-            $service->setProperty('areaServed', $areaServed);
+        $areasServed = self::stringListValue($payload, 'area_served', 'areaServed');
+
+        if ($areasServed !== []) {
+            $service->setProperty('areaServed', count($areasServed) === 1 ? $areasServed[0] : $areasServed);
         }
 
         if (isset($payload['provider']) && is_array($payload['provider'])) {

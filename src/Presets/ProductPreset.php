@@ -6,6 +6,7 @@ namespace Arkatek\FilamentSchemaOrg\Presets;
 
 use Arkatek\FilamentSchemaOrg\Enums\SchemaScope;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Spatie\SchemaOrg\Schema;
@@ -58,30 +59,45 @@ class ProductPreset extends AbstractSchemaPreset
     {
         return [
             TextInput::make('name')
-                ->label('Product Name')
+                ->label(__('filament-schema-org::schema-org.presets.product.name.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.product.name.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.product.name.helper'))
                 ->required()
                 ->maxLength(255),
             Textarea::make('description')
-                ->label('Description')
+                ->label(__('filament-schema-org::schema-org.presets.product.description.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.product.description.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.product.description.helper'))
                 ->rows(3),
-            TextInput::make('image')
-                ->label('Image URL')
-                ->url(),
+            TagsInput::make('image')
+                ->label(__('filament-schema-org::schema-org.presets.product.image.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.product.image.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.product.image.helper'))
+                ->splitKeys(['Tab', ',']),
             TextInput::make('sku')
-                ->label('SKU'),
+                ->label(__('filament-schema-org::schema-org.presets.product.sku.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.product.sku.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.product.sku.helper')),
             TextInput::make('brand')
-                ->label('Brand'),
+                ->label(__('filament-schema-org::schema-org.presets.product.brand.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.product.brand.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.product.brand.helper')),
             TextInput::make('price')
-                ->label('Price')
+                ->label(__('filament-schema-org::schema-org.presets.product.price.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.product.price.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.product.price.helper'))
                 ->numeric()
                 ->required(),
             TextInput::make('currency')
-                ->label('Currency')
+                ->label(__('filament-schema-org::schema-org.presets.product.currency.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.product.currency.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.product.currency.helper'))
                 ->default('IDR')
                 ->maxLength(3)
                 ->required(),
             Select::make('availability')
-                ->label('Availability')
+                ->label(__('filament-schema-org::schema-org.presets.product.availability.label'))
+                ->helperText(__('filament-schema-org::schema-org.presets.product.availability.helper'))
                 ->options([
                     'https://schema.org/InStock' => 'In Stock',
                     'https://schema.org/OutOfStock' => 'Out of Stock',
@@ -89,7 +105,9 @@ class ProductPreset extends AbstractSchemaPreset
                 ])
                 ->default('https://schema.org/InStock'),
             TextInput::make('offer_url')
-                ->label('Offer URL')
+                ->label(__('filament-schema-org::schema-org.presets.product.offer_url.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.product.offer_url.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.product.offer_url.helper'))
                 ->url(),
         ];
     }
@@ -110,8 +128,10 @@ class ProductPreset extends AbstractSchemaPreset
             $product->description($description);
         }
 
-        if (isset($payload['image']) && (is_string($payload['image']) || is_array($payload['image']))) {
-            $product->setProperty('image', $payload['image']);
+        $images = self::stringListValue($payload, 'image');
+
+        if ($images !== []) {
+            $product->setProperty('image', count($images) === 1 ? $images[0] : $images);
         }
 
         if (($sku = self::stringValue($payload, 'sku')) !== null) {

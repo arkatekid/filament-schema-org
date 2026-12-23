@@ -47,46 +47,73 @@ class LocalBusinessPreset extends AbstractSchemaPreset
     {
         return [
             TextInput::make('name')
-                ->label('Business Name')
+                ->label(__('filament-schema-org::schema-org.presets.local_business.name.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.local_business.name.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.local_business.name.helper'))
                 ->required()
                 ->maxLength(255),
             TextInput::make('url')
-                ->label('Website URL')
+                ->label(__('filament-schema-org::schema-org.presets.local_business.url.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.local_business.url.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.local_business.url.helper'))
                 ->url(),
-            TextInput::make('image')
-                ->label('Image URL')
-                ->url(),
+            TagsInput::make('image')
+                ->label(__('filament-schema-org::schema-org.presets.local_business.image.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.local_business.image.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.local_business.image.helper'))
+                ->splitKeys(['Tab', ',']),
             TextInput::make('telephone')
-                ->label('Telephone')
+                ->label(__('filament-schema-org::schema-org.presets.local_business.telephone.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.local_business.telephone.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.local_business.telephone.helper'))
                 ->tel(),
             TextInput::make('price_range')
-                ->label('Price Range')
-                ->placeholder('$$'),
+                ->label(__('filament-schema-org::schema-org.presets.local_business.price_range.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.local_business.price_range.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.local_business.price_range.helper')),
             TextInput::make('street_address')
-                ->label('Street Address')
+                ->label(__('filament-schema-org::schema-org.presets.local_business.street_address.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.local_business.street_address.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.local_business.street_address.helper'))
                 ->required(),
             TextInput::make('address_locality')
-                ->label('City / Locality')
+                ->label(__('filament-schema-org::schema-org.presets.local_business.address_locality.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.local_business.address_locality.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.local_business.address_locality.helper'))
                 ->required(),
             TextInput::make('address_region')
-                ->label('Province / Region'),
+                ->label(__('filament-schema-org::schema-org.presets.local_business.address_region.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.local_business.address_region.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.local_business.address_region.helper')),
             TextInput::make('postal_code')
-                ->label('Postal Code'),
+                ->label(__('filament-schema-org::schema-org.presets.local_business.postal_code.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.local_business.postal_code.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.local_business.postal_code.helper')),
             TextInput::make('address_country')
-                ->label('Country Code')
+                ->label(__('filament-schema-org::schema-org.presets.local_business.address_country.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.local_business.address_country.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.local_business.address_country.helper'))
                 ->default('ID')
                 ->maxLength(2),
             TextInput::make('latitude')
-                ->label('Latitude')
+                ->label(__('filament-schema-org::schema-org.presets.local_business.latitude.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.local_business.latitude.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.local_business.latitude.helper'))
                 ->numeric(),
             TextInput::make('longitude')
-                ->label('Longitude')
+                ->label(__('filament-schema-org::schema-org.presets.local_business.longitude.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.local_business.longitude.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.local_business.longitude.helper'))
                 ->numeric(),
             TagsInput::make('opening_hours')
-                ->label('Opening Hours')
-                ->placeholder('Mo-Fr 09:00-17:00'),
+                ->label(__('filament-schema-org::schema-org.presets.local_business.opening_hours.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.local_business.opening_hours.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.local_business.opening_hours.helper'))
+                ->splitKeys(['Tab', ',']),
             TextInput::make('has_map')
-                ->label('Map URL')
+                ->label(__('filament-schema-org::schema-org.presets.local_business.has_map.label'))
+                ->placeholder(__('filament-schema-org::schema-org.presets.local_business.has_map.placeholder'))
+                ->helperText(__('filament-schema-org::schema-org.presets.local_business.has_map.helper'))
                 ->url(),
         ];
     }
@@ -107,8 +134,10 @@ class LocalBusinessPreset extends AbstractSchemaPreset
             $business->url($url);
         }
 
-        if (isset($payload['image']) && (is_string($payload['image']) || is_array($payload['image']))) {
-            $business->setProperty('image', $payload['image']);
+        $images = self::stringListValue($payload, 'image');
+
+        if ($images !== []) {
+            $business->setProperty('image', count($images) === 1 ? $images[0] : $images);
         }
 
         if (($telephone = self::stringValue($payload, 'telephone')) !== null) {
@@ -168,11 +197,8 @@ class LocalBusinessPreset extends AbstractSchemaPreset
 
         if (isset($payload['openingHours'])) {
             $business->setProperty('openingHours', $payload['openingHours']);
-        } elseif (isset($payload['opening_hours']) && is_array($payload['opening_hours'])) {
-            $hours = array_values(array_filter(
-                $payload['opening_hours'],
-                fn (mixed $item): bool => is_string($item) && trim($item) !== '',
-            ));
+        } else {
+            $hours = self::stringListValue($payload, 'opening_hours');
 
             if ($hours !== []) {
                 $business->openingHours($hours);

@@ -1,0 +1,84 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ namespace }};
+
+use Arkatek\FilamentSchemaOrg\Enums\SchemaScope;
+use Arkatek\FilamentSchemaOrg\Presets\AbstractSchemaPreset;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Spatie\SchemaOrg\Schema;
+use Spatie\SchemaOrg\Type;
+
+class {{ class }} extends AbstractSchemaPreset
+{
+    public static function type(): string
+    {
+        return '{{ type }}';
+    }
+
+    public static function label(): string
+    {
+        return '{{ label }}';
+    }
+
+    public static function description(): string
+    {
+        return 'Structured data markup for {{ label }}.';
+    }
+
+    public static function supportedScopes(): array
+    {
+        return [
+            SchemaScope::Model,
+            SchemaScope::Route,
+        ];
+    }
+
+    public static function requiredFields(): array
+    {
+        return ['name'];
+    }
+
+    public static function recommendedFields(): array
+    {
+        return ['description'];
+    }
+
+    public static function formSchema(): array
+    {
+        return [
+            TextInput::make('name')
+                ->label('Name')
+                ->placeholder('Example name')
+                ->helperText('The primary title shown to search engines for this {{ label }}.')
+                ->required()
+                ->maxLength(255),
+            Textarea::make('description')
+                ->label('Description')
+                ->placeholder('Short summary of this {{ label }}...')
+                ->helperText('A brief, clear description to help search engines understand this content.')
+                ->rows(3),
+        ];
+    }
+
+    public static function hydrate(array $payload): Type
+    {
+        $entity = Schema::thing();
+
+        if (($id = self::stringValue($payload, '@id')) !== null) {
+            $entity->setProperty('@id', $id);
+        }
+
+        if (($name = self::stringValue($payload, 'name')) !== null) {
+            $entity->name($name);
+        }
+
+        if (($description = self::stringValue($payload, 'description')) !== null) {
+            $entity->description($description);
+        }
+
+        return $entity;
+    }
+}

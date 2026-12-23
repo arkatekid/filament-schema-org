@@ -77,4 +77,37 @@ abstract class AbstractSchemaPreset
 
         return null;
     }
+
+    /**
+     * Normalize a string, comma-separated string, or array of strings into a clean list.
+     *
+     * @param  array<string, mixed>  $payload
+     * @return list<string>
+     */
+    protected static function stringListValue(array $payload, string ...$keys): array
+    {
+        foreach ($keys as $key) {
+            $value = $payload[$key] ?? null;
+
+            if (is_string($value) && trim($value) !== '') {
+                return [trim($value)];
+            }
+
+            if (is_array($value)) {
+                $items = [];
+
+                foreach ($value as $item) {
+                    if (is_string($item) && trim($item) !== '') {
+                        $items[] = trim($item);
+                    }
+                }
+
+                if ($items !== []) {
+                    return $items;
+                }
+            }
+        }
+
+        return [];
+    }
 }

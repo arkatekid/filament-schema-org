@@ -63,4 +63,325 @@ return [
         'errors' => 'Errors',
         'errors_desc' => 'Missing required fields',
     ],
+
+    'presets' => [
+        'organization' => [
+            'name' => [
+                'label' => 'Organization Name',
+                'placeholder' => 'PT Arka Inovasi Teknologi',
+                'helper' => 'Official name of your company, brand, or institution shown in Google Knowledge Panels.',
+            ],
+            'url' => [
+                'label' => 'Website URL',
+                'placeholder' => 'https://example.com',
+                'helper' => 'Full homepage address starting with https://.',
+            ],
+            'logo' => [
+                'label' => 'Logo URL',
+                'placeholder' => 'https://example.com/images/logo.png',
+                'helper' => 'Direct link to your square or horizontal logo (at least 112x112 px, PNG/JPG/WebP).',
+            ],
+            'sameAs' => [
+                'label' => 'Social Profiles',
+                'placeholder' => 'Paste URL then press Enter or comma',
+                'helper' => 'Links to your official Instagram, LinkedIn, YouTube, or GitHub pages. Separate multiple links with a comma or Enter.',
+            ],
+            'contact_telephone' => [
+                'label' => 'Contact Telephone',
+                'placeholder' => '+62-812-3456-7890',
+                'helper' => 'Customer service phone number including country code.',
+            ],
+            'contact_type' => [
+                'label' => 'Contact Department',
+                'helper' => 'Choose which team answers this phone number or email.',
+                'options' => [
+                    'customer service' => 'Customer Service',
+                    'technical support' => 'Technical Support',
+                    'sales' => 'Sales & Inquiries',
+                    'billing support' => 'Billing & Payments',
+                    'reservations' => 'Reservations / Booking',
+                ],
+            ],
+            'contact_email' => [
+                'label' => 'Contact Email',
+                'placeholder' => 'hello@example.com',
+                'helper' => 'Public email address where visitors or customers can reach your team.',
+            ],
+        ],
+
+        'website' => [
+            'name' => [
+                'label' => 'Site Name',
+                'placeholder' => 'Arkatek',
+                'helper' => 'Short brand name Google displays above your website link in search results.',
+            ],
+            'url' => [
+                'label' => 'Site URL',
+                'placeholder' => 'https://example.com',
+                'helper' => 'Main homepage URL starting with https://.',
+            ],
+            'alternate_name' => [
+                'label' => 'Alternate Name',
+                'placeholder' => 'Arkatek ID',
+                'helper' => 'Optional nickname or abbreviation people also use to search for your site.',
+            ],
+            'search_url_template' => [
+                'label' => 'Site Search URL',
+                'placeholder' => 'https://example.com/search?q={search_term_string}',
+                'helper' => 'Enables a search box inside Google results. Keep {search_term_string} where the keyword goes.',
+            ],
+            'search_query_input' => [
+                'label' => 'Search Keyword Parameter',
+                'placeholder' => 'required name=search_term_string',
+                'helper' => 'Leave the default value unless your developer customized the search URL variable name.',
+            ],
+        ],
+
+        'article' => [
+            'article_type' => [
+                'label' => 'Article Type',
+                'helper' => 'Choose BlogPosting for blog posts, NewsArticle for news coverage, or Article for general guides.',
+            ],
+            'headline' => [
+                'label' => 'Headline',
+                'placeholder' => 'How to Improve Website Speed in 5 Minutes',
+                'helper' => 'Main title of the article. Keep it clear and under 110 characters for best Google display.',
+            ],
+            'description' => [
+                'label' => 'Summary / Description',
+                'placeholder' => 'A step-by-step guide covering practical ways to speed up your site...',
+                'helper' => 'Short summary explaining what readers will learn from this article.',
+            ],
+            'image' => [
+                'label' => 'Featured Image URLs',
+                'placeholder' => 'Paste image URL then press Enter or comma',
+                'helper' => 'Add one or more high-resolution cover images (recommended 1200px wide). Separate multiple URLs with a comma or Enter.',
+            ],
+            'author_name' => [
+                'label' => 'Author Name',
+                'placeholder' => 'Raka Haikal',
+                'helper' => 'Full name of the writer or expert who authored this article.',
+            ],
+            'author_url' => [
+                'label' => 'Author Profile URL',
+                'placeholder' => 'https://example.com/authors/raka-haikal',
+                'helper' => 'Optional link to the author bio page or LinkedIn profile to strengthen credibility.',
+            ],
+            'date_published' => [
+                'label' => 'Date Published',
+                'placeholder' => 'Select publish date & time',
+                'helper' => 'When this article was first made public.',
+            ],
+            'date_modified' => [
+                'label' => 'Date Last Updated',
+                'placeholder' => 'Select last updated date & time',
+                'helper' => 'When this article received its most recent meaningful update.',
+            ],
+        ],
+
+        'breadcrumb' => [
+            'items' => [
+                'label' => 'Breadcrumb Steps',
+                'helper' => 'Add navigation steps in order from Homepage to the current page so Google shows a clear path.',
+            ],
+            'name' => [
+                'label' => 'Step Label',
+                'placeholder' => 'Home',
+                'helper' => 'Short text shown for this step (e.g., Home, Blog, SEO Guide).',
+            ],
+            'url' => [
+                'label' => 'Step URL',
+                'placeholder' => 'https://example.com/blog',
+                'helper' => 'Link for this step. Optional for the final (current) page.',
+            ],
+        ],
+
+        'faq' => [
+            'questions' => [
+                'label' => 'Questions & Answers',
+                'helper' => 'Add common customer questions exactly as shown on the page. Each pair may appear directly in search results.',
+            ],
+            'question' => [
+                'label' => 'Question',
+                'placeholder' => 'How long does website development take?',
+                'helper' => 'Write the full question in natural everyday language.',
+            ],
+            'answer' => [
+                'label' => 'Answer',
+                'placeholder' => 'A standard company website typically takes 2 to 4 weeks from design approval to launch.',
+                'helper' => 'Give a clear, complete, and direct answer without promotional fluff.',
+            ],
+        ],
+
+        'product' => [
+            'name' => [
+                'label' => 'Product Name',
+                'placeholder' => 'Corporate Website Package',
+                'helper' => 'Exact product name customers see on the page.',
+            ],
+            'description' => [
+                'label' => 'Product Description',
+                'placeholder' => 'Custom company website built with fast loading speed and SEO setup...',
+                'helper' => 'Short explanation of what the product is and why customers buy it.',
+            ],
+            'image' => [
+                'label' => 'Product Image URLs',
+                'placeholder' => 'Paste image URL then press Enter or comma',
+                'helper' => 'Add one or more clear product photos. Separate multiple URLs with a comma or Enter.',
+            ],
+            'sku' => [
+                'label' => 'SKU / Product Code',
+                'placeholder' => 'ARK-WEB-001',
+                'helper' => 'Optional internal catalog or inventory code.',
+            ],
+            'brand' => [
+                'label' => 'Brand Name',
+                'placeholder' => 'Arkatek',
+                'helper' => 'Brand or manufacturer name behind this product.',
+            ],
+            'price' => [
+                'label' => 'Price',
+                'placeholder' => '15000000',
+                'helper' => 'Numbers only, without currency symbol or dots (e.g., 15000000).',
+            ],
+            'currency' => [
+                'label' => 'Currency Code',
+                'placeholder' => 'IDR',
+                'helper' => '3-letter currency code such as IDR, USD, or EUR.',
+            ],
+            'availability' => [
+                'label' => 'Stock Availability',
+                'helper' => 'Let Google show whether this item is ready to order.',
+            ],
+            'offer_url' => [
+                'label' => 'Purchase / Product URL',
+                'placeholder' => 'https://example.com/products/corporate-website',
+                'helper' => 'Direct link to the page where customers can buy or order this product.',
+            ],
+        ],
+
+        'service' => [
+            'name' => [
+                'label' => 'Service Name',
+                'placeholder' => 'Custom Web Application Development',
+                'helper' => 'Clear name of the service you offer.',
+            ],
+            'service_type' => [
+                'label' => 'Service Category',
+                'placeholder' => 'Software Development',
+                'helper' => 'General type of service (e.g., Web Design, Legal Consulting, Plumbing).',
+            ],
+            'description' => [
+                'label' => 'Service Description',
+                'placeholder' => 'End-to-end web application design, development, and ongoing maintenance...',
+                'helper' => 'Explain briefly who this service helps and what is included.',
+            ],
+            'provider_name' => [
+                'label' => 'Provider Name',
+                'placeholder' => 'PT Arka Inovasi Teknologi',
+                'helper' => 'Company or person delivering this service.',
+            ],
+            'provider_url' => [
+                'label' => 'Provider Website URL',
+                'placeholder' => 'https://example.com',
+                'helper' => 'Optional link to the provider homepage.',
+            ],
+            'area_served' => [
+                'label' => 'Areas Served',
+                'placeholder' => 'Type city/country then press Enter or comma',
+                'helper' => 'Countries, provinces, or cities where this service is available (e.g., Indonesia, Jakarta, Bandung).',
+            ],
+            'price' => [
+                'label' => 'Starting Price',
+                'placeholder' => '5000000',
+                'helper' => 'Optional starting price using numbers only (e.g., 5000000).',
+            ],
+            'currency' => [
+                'label' => 'Currency Code',
+                'placeholder' => 'IDR',
+                'helper' => '3-letter currency code such as IDR, USD, or EUR.',
+            ],
+        ],
+
+        'local_business' => [
+            'name' => [
+                'label' => 'Business Name',
+                'placeholder' => 'Arkatek Software House',
+                'helper' => 'Name of your store, office, or branch as visitors know it.',
+            ],
+            'url' => [
+                'label' => 'Website URL',
+                'placeholder' => 'https://example.com',
+                'helper' => 'Homepage or branch page URL starting with https://.',
+            ],
+            'image' => [
+                'label' => 'Business Photo URLs',
+                'placeholder' => 'Paste photo URL then press Enter or comma',
+                'helper' => 'Storefront, office, or team photos. Separate multiple URLs with a comma or Enter.',
+            ],
+            'telephone' => [
+                'label' => 'Phone Number',
+                'placeholder' => '+62-21-555-0199',
+                'helper' => 'Direct phone number visitors can call with country code.',
+            ],
+            'price_range' => [
+                'label' => 'Price Range',
+                'placeholder' => '$$',
+                'helper' => 'Approximate price tier shown by search engines (e.g., $, $$, $$$).',
+            ],
+            'street_address' => [
+                'label' => 'Street Address',
+                'placeholder' => 'Jl. Sudirman No. 10',
+                'helper' => 'Full street address including building or unit number.',
+            ],
+            'address_locality' => [
+                'label' => 'City / Locality',
+                'placeholder' => 'Jakarta Selatan',
+                'helper' => 'City or regency where this location is situated.',
+            ],
+            'address_region' => [
+                'label' => 'Province / Region',
+                'placeholder' => 'DKI Jakarta',
+                'helper' => 'Province, state, or region name.',
+            ],
+            'postal_code' => [
+                'label' => 'Postal Code',
+                'placeholder' => '12190',
+                'helper' => 'ZIP or postal code for accurate map matching.',
+            ],
+            'address_country' => [
+                'label' => 'Country Code',
+                'placeholder' => 'ID',
+                'helper' => '2-letter country code (e.g., ID for Indonesia, US for United States).',
+            ],
+            'latitude' => [
+                'label' => 'Latitude',
+                'placeholder' => '-6.2088',
+                'helper' => 'Optional GPS latitude copied from Google Maps.',
+            ],
+            'longitude' => [
+                'label' => 'Longitude',
+                'placeholder' => '106.8456',
+                'helper' => 'Optional GPS longitude copied from Google Maps.',
+            ],
+            'opening_hours' => [
+                'label' => 'Opening Hours',
+                'placeholder' => 'Mo-Fr 09:00-17:00',
+                'helper' => 'Format: Day 24h-time (e.g., Mo-Fr 09:00-17:00, Sa 09:00-13:00). Separate entries with a comma or Enter.',
+            ],
+            'has_map' => [
+                'label' => 'Google Maps URL',
+                'placeholder' => 'https://maps.google.com/?q=...',
+                'helper' => 'Direct share link to your business pin on Google Maps.',
+            ],
+        ],
+
+        'custom_json_ld' => [
+            'json' => [
+                'label' => 'JSON-LD Payload',
+                'placeholder' => '{"@type": "Event", "name": "Laravel Meetup"}',
+                'helper' => 'Advanced option: paste any valid JSON-LD object with a @type property. Do not include <script> tags or @context.',
+            ],
+        ],
+    ],
 ];

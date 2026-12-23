@@ -85,6 +85,28 @@ If you are using a custom Filament theme, include the package's Blade views in y
 @source '../../../../vendor/arkatek/filament-schema-org/resources/**/*.blade.php';
 ```
 
+### Quick Install with Artisan CLI
+
+You can run the interactive installer to publish config, migrations, and optionally seed starter Global `Organization` & `WebSite` markups:
+
+```bash
+php artisan schema-org:install --seed
+php artisan migrate
+php artisan filament:assets
+```
+
+Other built-in Artisan commands:
+
+```bash
+# Scaffold a custom Schema.org preset class in app/SchemaOrg/Presets/
+php artisan make:schema-preset Course --type=Course
+
+# Flush the compiled JSON-LD @graph cache
+php artisan schema-org:cache-clear
+```
+
+`filament:assets` publishes the package's CSP-safe compiled stylesheet (`filament-schema-org-styles`) so `SchemaOrgBuilder` renders cleanly in Light and Dark mode without inline `<style>` tags or a custom Vite theme.
+
 ### Configuration (`config/schema-org.php`)
 
 ```php
@@ -295,6 +317,20 @@ If your project already has `spatie/schema-org` installed, **keep it installed**
 | `CustomJsonLdPreset` | `CustomJsonLd` | Global, Route, Model | `json` |
 
 ## Testing & Quality
+
+### Livewire Testing Helpers
+
+The package automatically registers assertion helpers on `Livewire\Features\SupportTesting\Testable`:
+
+```php
+Livewire::test(ArticlePage::class)
+    ->assertSchemaScriptRendered()
+    ->assertHasSchemaType('Article')
+    ->assertSchemaProperty('Article', 'headline', 'My Article')
+    ->assertSchemaGraphValid();
+```
+
+### Package Checks
 
 ```bash
 composer test

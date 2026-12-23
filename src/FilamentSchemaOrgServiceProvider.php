@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Arkatek\FilamentSchemaOrg;
 
-use Arkatek\FilamentSchemaOrg\Commands\FilamentSchemaOrgCommand;
+use Arkatek\FilamentSchemaOrg\Commands\ClearSchemaCacheCommand;
+use Arkatek\FilamentSchemaOrg\Commands\InstallCommand as SchemaOrgInstallCommand;
+use Arkatek\FilamentSchemaOrg\Commands\MakeSchemaPresetCommand;
 use Arkatek\FilamentSchemaOrg\Compiler\SchemaGraphCompiler;
 use Arkatek\FilamentSchemaOrg\Models\SchemaMarkup;
 use Arkatek\FilamentSchemaOrg\Observers\SchemaMarkupObserver;
@@ -13,10 +15,8 @@ use Arkatek\FilamentSchemaOrg\Support\SchemaHydrator;
 use Arkatek\FilamentSchemaOrg\Testing\TestsFilamentSchemaOrg;
 use Arkatek\FilamentSchemaOrg\Validation\RichResultsValidator;
 use Arkatek\FilamentSchemaOrg\View\Components\Head;
-use Filament\Support\Assets\AlpineComponent;
 use Filament\Support\Assets\Asset;
 use Filament\Support\Assets\Css;
-use Filament\Support\Assets\Js;
 use Filament\Support\Facades\FilamentAsset;
 use Filament\Support\Facades\FilamentIcon;
 use Illuminate\Filesystem\Filesystem;
@@ -122,7 +122,7 @@ class FilamentSchemaOrgServiceProvider extends PackageServiceProvider
         Testable::mixin(new TestsFilamentSchemaOrg);
     }
 
-    protected function getAssetPackageName(): ?string
+    protected function getAssetPackageName(): string
     {
         return 'arkatek/filament-schema-org';
     }
@@ -133,9 +133,7 @@ class FilamentSchemaOrgServiceProvider extends PackageServiceProvider
     protected function getAssets(): array
     {
         return [
-            // AlpineComponent::make('filament-schema-org', __DIR__ . '/../resources/dist/components/filament-schema-org.js'),
-            // Css::make('filament-schema-org-styles', __DIR__ . '/../resources/dist/filament-schema-org.css'),
-            // Js::make('filament-schema-org-scripts', __DIR__ . '/../resources/dist/filament-schema-org.js'),
+            Css::make('filament-schema-org-styles', __DIR__ . '/../resources/dist/filament-schema-org.css'),
         ];
     }
 
@@ -145,7 +143,9 @@ class FilamentSchemaOrgServiceProvider extends PackageServiceProvider
     protected function getCommands(): array
     {
         return [
-            FilamentSchemaOrgCommand::class,
+            SchemaOrgInstallCommand::class,
+            MakeSchemaPresetCommand::class,
+            ClearSchemaCacheCommand::class,
         ];
     }
 
