@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <!-- Background -->
+  <g id="layer-background">
+    <rect width="1200" height="630" fill="#FFFFFF" />
+  </g>
+
+  <!-- Left Typography & Brand Identity -->
+  <g id="layer-copy">
+    <text x="64" y="108" font-family="'JetBrains Mono', 'Cascadia Code', monospace" font-size="20" font-weight="500" fill="#0F172A" letter-spacing="0.04em">// filament v5 plugin</text>
+
+    <text x="64" y="254" font-family="'Manrope', 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif" font-size="60" font-weight="800" fill="#0B122C" letter-spacing="-0.025em">Filament</text>
+    <text x="64" y="324" font-family="'Manrope', 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif" font-size="60" font-weight="800" fill="#0B122C" letter-spacing="-0.025em">Schema.org</text>
+
+    <text x="64" y="382" font-family="'Manrope', 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif" font-size="22" font-weight="500" fill="#64748B">Visual JSON-LD &amp; Structured Data Studio</text>
+    <text x="64" y="414" font-family="'Manrope', 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif" font-size="22" font-weight="500" fill="#64748B">— Powered by spatie/schema-org</text>
+
+    <!-- Arkatek Wordmark -->
+    <text x="64" y="562" font-family="'JetBrains Mono', 'Cascadia Code', monospace" font-size="48" font-weight="700" letter-spacing="-0.02em">
+      <tspan fill="#0F172A">Arka</tspan><tspan fill="#3B82F6">tek</tspan>
+    </text>
+  </g>
+
+  <!-- Right Signature Arkatek Illustration -->
+  <g id="layer-illustration" transform="translate(612, 15)">
+    <!-- Background Circle & Dot Grids -->
+    <g id="layer-bg-accents">
+      <circle cx="300" cy="300" r="205" fill="#EFF6FF" />
+
+      <!-- Bottom-left dot grid -->
+      <g fill="#CBD5E1">
+        <circle cx="84" cy="416" r="2.5" /><circle cx="100" cy="416" r="2.5" /><circle cx="116" cy="416" r="2.5" /><circle cx="132" cy="416" r="2.5" /><circle cx="148" cy="416" r="2.5" />
+        <circle cx="84" cy="432" r="2.5" /><circle cx="100" cy="432" r="2.5" /><circle cx="116" cy="432" r="2.5" /><circle cx="132" cy="432" r="2.5" /><circle cx="148" cy="432" r="2.5" />
+        <circle cx="84" cy="448" r="2.5" /><circle cx="100" cy="448" r="2.5" /><circle cx="116" cy="448" r="2.5" /><circle cx="132" cy="448" r="2.5" /><circle cx="148" cy="448" r="2.5" />
+      </g>
+
+      <!-- Top-right dot grid -->
+      <g fill="#CBD5E1">
+        <circle cx="448" cy="138" r="2.5" /><circle cx="464" cy="138" r="2.5" /><circle cx="480" cy="138" r="2.5" /><circle cx="496" cy="138" r="2.5" />
+        <circle cx="448" cy="154" r="2.5" /><circle cx="464" cy="154" r="2.5" /><circle cx="480" cy="154" r="2.5" /><circle cx="496" cy="154" r="2.5" />
+      </g>
+    </g>
+
+    <!-- Graph Connectors -->
+    <g id="layer-connectors">
+      <line x1="258" y1="210" x2="326" y2="210" stroke="#2563EB" stroke-width="3" stroke-linecap="round" />
+      <line x1="186" y1="264" x2="186" y2="314" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round" />
+      <line x1="400" y1="264" x2="400" y2="308" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round" />
+      <line x1="258" y1="366" x2="320" y2="366" stroke="#2563EB" stroke-width="3" stroke-linecap="round" />
+
+      <!-- Connector pointer into Rich Results focal badge -->
+      <path d="M446 284 L420 316" fill="none" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <polyline points="418,304 419,317 432,315" fill="none" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+      <!-- Anchor dots on connectors -->
+      <circle cx="292" cy="210" r="4.5" fill="#2563EB" />
+      <circle cx="186" cy="289" r="4.5" fill="#94A3B8" />
+    </g>
+
+    <!-- Main Cards -->
+    <g id="layer-main-objects">
+      <!-- Top-left: JSON-LD @graph card -->
+      <rect x="114" y="156" width="144" height="108" rx="16" fill="#FFFFFF" stroke="#2563EB" stroke-width="3" />
+
+      <!-- Top-right: Organization / WebSite entity node -->
+      <rect x="326" y="156" width="148" height="108" rx="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="3" />
+
+      <!-- Bottom-left: Article / Product schema card -->
+      <rect x="114" y="314" width="144" height="104" rx="16" fill="#FFFFFF" stroke="#2563EB" stroke-width="3" />
+
+      <!-- Bottom-right: Dashed target slot behind focal card -->
+      <rect x="326" y="314" width="148" height="104" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="3" stroke-dasharray="8 6" />
+
+      <!-- Bottom Validation Status Pill Bar -->
+      <rect x="166" y="458" width="268" height="40" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+    </g>
+
+    <!-- Icons & Minimal Code Details -->
+    <g id="layer-icons-details">
+      <!-- Top-left: curly braces + JSON-LD lines -->
+      <text x="134" y="196" font-family="'JetBrains Mono', monospace" font-size="18" font-weight="700" fill="#2563EB">{ }</text>
+      <rect x="176" y="185" width="60" height="9" rx="4.5" fill="#2563EB" />
+      <rect x="134" y="213" width="96" height="8" rx="4" fill="#CBD5E1" />
+      <rect x="134" y="231" width="68" height="8" rx="4" fill="#94A3B8" />
+
+      <!-- Top-right: @id entity badge + lines -->
+      <rect x="348" y="182" width="44" height="22" rx="11" fill="#DBEAFE" stroke="#2563EB" stroke-width="2" />
+      <text x="357" y="197" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#2563EB">@id</text>
+      <rect x="402" y="188" width="52" height="9" rx="4.5" fill="#0F172A" />
+      <rect x="348" y="218" width="92" height="8" rx="4" fill="#CBD5E1" />
+      <circle cx="440" cy="236" r="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="2" />
+      <rect x="348" y="234" width="70" height="8" rx="4" fill="#94A3B8" />
+
+      <!-- Bottom-left: Connected schema hierarchy icon -->
+      <rect x="158" y="343" width="56" height="46" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.5" />
+      <circle cx="176" cy="359" r="5" fill="#2563EB" />
+      <circle cx="196" cy="359" r="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" />
+      <circle cx="186" cy="376" r="5" fill="#2563EB" />
+      <line x1="179" y1="363" x2="183" y2="372" stroke="#2563EB" stroke-width="2" />
+      <line x1="193" y1="363" x2="189" y2="372" stroke="#2563EB" stroke-width="2" />
+
+      <!-- Bottom Pill Bar: Health status bars + Valid green checkmark -->
+      <rect x="188" y="474" width="118" height="8" rx="4" fill="#2563EB" />
+      <rect x="316" y="474" width="54" height="8" rx="4" fill="#94A3B8" />
+      <circle cx="404" cy="478" r="11" fill="#10B981" />
+      <path d="M398.5 478 l4 4 l7 -8" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    <!-- Focal Amber Accent Card: Rich Results Valid Badge -->
+    <g id="layer-focal-accent" transform="translate(343, 330) rotate(-7 57 36)">
+      <rect x="0" y="0" width="114" height="72" rx="14" fill="#F59E0B" stroke="#0F172A" stroke-width="3" />
+      <!-- White checkmark circle inside amber card -->
+      <circle cx="30" cy="36" r="14" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5" />
+      <path d="M24 36 l4 4 l8 -8" fill="none" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <!-- Crisp text-bar representations -->
+      <rect x="54" y="25" width="44" height="9" rx="4.5" fill="#0F172A" />
+      <rect x="54" y="41" width="32" height="7" rx="3.5" fill="#FFFFFF" />
+    </g>
+  </g>
+</svg>
