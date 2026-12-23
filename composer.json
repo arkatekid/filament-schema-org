@@ -9,10 +9,10 @@
         "filament-plugin",
         "filament-schema-org"
     ],
-    "homepage": "https://github.com/arkatek/filament-schema-org",
+    "homepage": "https://github.com/arkatekid/filament-schema-org",
     "support": {
-        "issues": "https://github.com/arkatek/filament-schema-org/issues",
-        "source": "https://github.com/arkatek/filament-schema-org"
+        "issues": "https://github.com/arkatekid/filament-schema-org/issues",
+        "source": "https://github.com/arkatekid/filament-schema-org"
     },
     "license": "MIT",
     "authors": [
@@ -53,7 +53,7 @@
     },
     "scripts": {
         "post-autoload-dump": "@php ./vendor/bin/testbench package:discover --ansi",
-        "analyse": "phpstan analyse",
+        "analyse": "phpstan analyse --memory-limit=512M",
         "lint": "pint",
         "refactor": "rector",
         "test": "pest",

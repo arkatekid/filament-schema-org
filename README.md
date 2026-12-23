@@ -1,8 +1,8 @@
 # Visual JSON-LD & Structured Data Studio for Filament v5, powered by spatie/schema-org.
 
 [![Latest Version on Packagist](https://img.shields.io/packagist/v/arkatek/filament-schema-org.svg?style=flat-square)](https://packagist.org/packages/arkatek/filament-schema-org)
-[![GitHub Tests Action Status](https://img.shields.io/github/actions/workflow/status/arkatek/filament-schema-org/run-tests.yml?branch=main&label=tests&style=flat-square)](https://github.com/arkatek/filament-schema-org/actions?query=workflow%3Arun-tests+branch%3Amain)
-[![GitHub Code Style Action Status](https://img.shields.io/github/actions/workflow/status/arkatek/filament-schema-org/fix-php-code-style-issues.yml?branch=main&label=code%20style&style=flat-square)](https://github.com/arkatek/filament-schema-org/actions?query=workflow%3A"Fix+PHP+code+styling"+branch%3Amain)
+[![GitHub Tests Action Status](https://img.shields.io/github/actions/workflow/status/arkatekid/filament-schema-org/run-tests.yml?branch=main&label=tests&style=flat-square)](https://github.com/arkatekid/filament-schema-org/actions?query=workflow%3Arun-tests+branch%3Amain)
+[![GitHub Code Style Action Status](https://img.shields.io/github/actions/workflow/status/arkatekid/filament-schema-org/fix-php-code-style-issues.yml?branch=main&label=code%20style&style=flat-square)](https://github.com/arkatekid/filament-schema-org/actions?query=workflow%3A"Fix+PHP+code+styling"+branch%3Amain)
 [![Total Downloads](https://img.shields.io/packagist/dt/arkatek/filament-schema-org.svg?style=flat-square)](https://packagist.org/packages/arkatek/filament-schema-org)
 
 
@@ -79,7 +79,7 @@ Please review [our security policy](.github/SECURITY.md) on how to report securi
 
 ## Credits
 
-- [Raka Haikal](https://github.com/arkatek)
+- [Raka Haikal](https://github.com/arkatekid)
 - [All Contributors](../../contributors)
 
 ## License

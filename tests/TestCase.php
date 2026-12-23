@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Arkatek\FilamentSchemaOrg\Tests;
 
 use Arkatek\FilamentSchemaOrg\FilamentSchemaOrgServiceProvider;
@@ -31,7 +33,7 @@ class TestCase extends Orchestra
         parent::setUp();
 
         Factory::guessFactoryNamesUsing(
-            fn (string $modelName) => 'Arkatek\\FilamentSchemaOrg\\Database\\Factories\\'.class_basename($modelName).'Factory'
+            fn (string $modelName): string => 'Arkatek\\FilamentSchemaOrg\\Database\\Factories\\' . class_basename($modelName) . 'Factory'
         );
     }
 
@@ -62,10 +64,16 @@ class TestCase extends Orchestra
     public function getEnvironmentSetUp($app): void
     {
         $app['config']->set('database.default', 'testing');
+        $app['config']->set('database.connections.testing', [
+            'driver' => 'sqlite',
+            'database' => ':memory:',
+            'prefix' => '',
+        ]);
     }
 
     protected function defineDatabaseMigrations(): void
     {
-        $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
+        $migration = include __DIR__ . '/../database/migrations/create_schema_markups_table.php.stub';
+        $migration->up();
     }
 }

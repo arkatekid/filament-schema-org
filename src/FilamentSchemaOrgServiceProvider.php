@@ -38,13 +38,13 @@ class FilamentSchemaOrgServiceProvider extends PackageServiceProvider
                     ->publishConfigFile()
                     ->publishMigrations()
                     ->askToRunMigrations()
-                    ->askToStarRepoOnGitHub('arkatek/filament-schema-org');
+                    ->askToStarRepoOnGitHub('arkatekid/filament-schema-org');
             });
 
-        $configFileName = $package->shortName();
+        $configFileName = 'schema-org';
 
         if (file_exists($package->basePath("/../config/{$configFileName}.php"))) {
-            $package->hasConfigFile();
+            $package->hasConfigFile($configFileName);
         }
 
         if (file_exists($package->basePath('/../database/migrations'))) {
@@ -80,7 +80,7 @@ class FilamentSchemaOrgServiceProvider extends PackageServiceProvider
 
         // Handle Stubs
         if (app()->runningInConsole()) {
-            foreach (app(Filesystem::class)->files(__DIR__.'/../stubs/') as $file) {
+            foreach (app(Filesystem::class)->files(__DIR__ . '/../stubs/') as $file) {
                 $this->publishes([
                     $file->getRealPath() => base_path("stubs/filament-schema-org/{$file->getFilename()}"),
                 ], 'filament-schema-org-stubs');

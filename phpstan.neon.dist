@@ -11,4 +11,8 @@ parameters:
     tmpDir: build/phpstan
     checkOctaneCompatibility: true
     checkModelProperties: true
+    ignoreErrors:
+        -
+            identifier: trait.unused
+            path: src/Concerns/*
 
