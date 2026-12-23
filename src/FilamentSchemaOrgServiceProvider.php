@@ -5,6 +5,10 @@ declare(strict_types=1);
 namespace Arkatek\FilamentSchemaOrg;
 
 use Arkatek\FilamentSchemaOrg\Commands\FilamentSchemaOrgCommand;
+use Arkatek\FilamentSchemaOrg\Compiler\SchemaGraphCompiler;
+use Arkatek\FilamentSchemaOrg\Models\SchemaMarkup;
+use Arkatek\FilamentSchemaOrg\Observers\SchemaMarkupObserver;
+use Arkatek\FilamentSchemaOrg\Support\SchemaHydrator;
 use Arkatek\FilamentSchemaOrg\Testing\TestsFilamentSchemaOrg;
 use Filament\Support\Assets\AlpineComponent;
 use Filament\Support\Assets\Asset;
@@ -60,10 +64,17 @@ class FilamentSchemaOrgServiceProvider extends PackageServiceProvider
         }
     }
 
-    public function packageRegistered(): void {}
+    public function packageRegistered(): void
+    {
+        $this->app->singleton(SchemaHydrator::class);
+        $this->app->singleton(SchemaGraphCompiler::class);
+        $this->app->singleton(FilamentSchemaOrg::class);
+    }
 
     public function packageBooted(): void
     {
+        SchemaMarkup::observe(SchemaMarkupObserver::class);
+
         // Asset Registration
         FilamentAsset::register(
             $this->getAssets(),

@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Arkatek\FilamentSchemaOrg\Concerns;
 
+use Arkatek\FilamentSchemaOrg\Compiler\SchemaGraphCompiler;
 use Arkatek\FilamentSchemaOrg\Enums\SchemaScope;
 use Arkatek\FilamentSchemaOrg\Models\SchemaMarkup;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
-use Illuminate\Support\Facades\Cache;
 use InvalidArgumentException;
 use Spatie\SchemaOrg\BaseType;
 
@@ -101,9 +101,9 @@ trait InteractsWithSchemaOrg
 
     public function clearSchemaOrgCache(): void
     {
-        $store = config('schema-org.cache.store');
-        $storeName = is_string($store) && $store !== '' ? $store : null;
-
-        Cache::store($storeName)->forget($this->getSchemaOrgCacheKey());
+        app(SchemaGraphCompiler::class)->clearModelCache(
+            $this->getMorphClass(),
+            (string) $this->getKey(),
+        );
     }
 }

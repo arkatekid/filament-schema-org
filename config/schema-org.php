@@ -5,6 +5,8 @@ declare(strict_types=1);
 return [
     'table_name' => 'schema_markups',
 
+    'auto_breadcrumbs' => true,
+
     'cache' => [
         'enabled' => true,
         'store' => null,
