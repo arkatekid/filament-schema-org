@@ -1,42 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
-  <!-- Background -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="2560" height="1440">
+  <!-- Background (Light Theme — 16:9, 2560x1440) -->
   <g id="layer-background">
-    <rect width="1200" height="630" fill="#FFFFFF" />
+    <rect width="1280" height="720" fill="#FFFFFF" />
   </g>
 
   <!-- Left Typography & Brand Identity -->
   <g id="layer-copy">
-    <text x="64" y="108" font-family="'JetBrains Mono', 'Cascadia Code', monospace" font-size="20" font-weight="500" fill="#0F172A" letter-spacing="0.04em">// filament v5 plugin</text>
+    <text x="80" y="132" font-family="'JetBrains Mono', 'Cascadia Code', monospace" font-size="22" font-weight="500" fill="#0F172A" letter-spacing="0.04em">// filament v5 plugin</text>
 
-    <text x="64" y="254" font-family="'Manrope', 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif" font-size="60" font-weight="800" fill="#0B122C" letter-spacing="-0.025em">Filament</text>
-    <text x="64" y="324" font-family="'Manrope', 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif" font-size="60" font-weight="800" fill="#0B122C" letter-spacing="-0.025em">Schema.org</text>
+    <text x="80" y="294" font-family="'Manrope', 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif" font-size="68" font-weight="800" fill="#0B122C" letter-spacing="-0.025em">Schema.org</text>
+    <text x="80" y="366" font-family="'Manrope', 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif" font-size="52" font-weight="700" fill="#2563EB" letter-spacing="-0.02em">JSON-LD Studio</text>
 
-    <text x="64" y="382" font-family="'Manrope', 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif" font-size="22" font-weight="500" fill="#64748B">Visual JSON-LD &amp; Structured Data Studio</text>
-    <text x="64" y="414" font-family="'Manrope', 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif" font-size="22" font-weight="500" fill="#64748B">— Powered by spatie/schema-org</text>
+    <text x="80" y="428" font-family="'Manrope', 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif" font-size="23" font-weight="500" fill="#64748B">Visual builder, live @graph preview &amp; validator</text>
+    <text x="80" y="462" font-family="'Manrope', 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif" font-size="23" font-weight="500" fill="#64748B">— Powered by spatie/schema-org</text>
 
     <!-- Arkatek Wordmark -->
-    <text x="64" y="562" font-family="'JetBrains Mono', 'Cascadia Code', monospace" font-size="48" font-weight="700" letter-spacing="-0.02em">
+    <text x="80" y="634" font-family="'JetBrains Mono', 'Cascadia Code', monospace" font-size="50" font-weight="700" letter-spacing="-0.02em">
       <tspan fill="#0F172A">Arka</tspan><tspan fill="#3B82F6">tek</tspan>
     </text>
   </g>
 
   <!-- Right Signature Arkatek Illustration -->
-  <g id="layer-illustration" transform="translate(612, 15)">
+  <g id="layer-illustration" transform="translate(650, 56)">
     <!-- Background Circle & Dot Grids -->
     <g id="layer-bg-accents">
-      <circle cx="300" cy="300" r="205" fill="#EFF6FF" />
+      <circle cx="300" cy="300" r="218" fill="#EFF6FF" />
 
       <!-- Bottom-left dot grid -->
       <g fill="#CBD5E1">
-        <circle cx="84" cy="416" r="2.5" /><circle cx="100" cy="416" r="2.5" /><circle cx="116" cy="416" r="2.5" /><circle cx="132" cy="416" r="2.5" /><circle cx="148" cy="416" r="2.5" />
-        <circle cx="84" cy="432" r="2.5" /><circle cx="100" cy="432" r="2.5" /><circle cx="116" cy="432" r="2.5" /><circle cx="132" cy="432" r="2.5" /><circle cx="148" cy="432" r="2.5" />
-        <circle cx="84" cy="448" r="2.5" /><circle cx="100" cy="448" r="2.5" /><circle cx="116" cy="448" r="2.5" /><circle cx="132" cy="448" r="2.5" /><circle cx="148" cy="448" r="2.5" />
+        <circle cx="76" cy="424" r="2.6" /><circle cx="93" cy="424" r="2.6" /><circle cx="110" cy="424" r="2.6" /><circle cx="127" cy="424" r="2.6" /><circle cx="144" cy="424" r="2.6" />
+        <circle cx="76" cy="441" r="2.6" /><circle cx="93" cy="441" r="2.6" /><circle cx="110" cy="441" r="2.6" /><circle cx="127" cy="441" r="2.6" /><circle cx="144" cy="441" r="2.6" />
+        <circle cx="76" cy="458" r="2.6" /><circle cx="93" cy="458" r="2.6" /><circle cx="110" cy="458" r="2.6" /><circle cx="127" cy="458" r="2.6" /><circle cx="144" cy="458" r="2.6" />
       </g>
 
       <!-- Top-right dot grid -->
       <g fill="#CBD5E1">
-        <circle cx="448" cy="138" r="2.5" /><circle cx="464" cy="138" r="2.5" /><circle cx="480" cy="138" r="2.5" /><circle cx="496" cy="138" r="2.5" />
-        <circle cx="448" cy="154" r="2.5" /><circle cx="464" cy="154" r="2.5" /><circle cx="480" cy="154" r="2.5" /><circle cx="496" cy="154" r="2.5" />
+        <circle cx="456" cy="132" r="2.6" /><circle cx="473" cy="132" r="2.6" /><circle cx="490" cy="132" r="2.6" /><circle cx="507" cy="132" r="2.6" />
+        <circle cx="456" cy="149" r="2.6" /><circle cx="473" cy="149" r="2.6" /><circle cx="490" cy="149" r="2.6" /><circle cx="507" cy="149" r="2.6" />
       </g>
     </g>
 
@@ -71,7 +71,7 @@
       <rect x="326" y="314" width="148" height="104" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="3" stroke-dasharray="8 6" />
 
       <!-- Bottom Validation Status Pill Bar -->
-      <rect x="166" y="458" width="268" height="40" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+      <rect x="166" y="462" width="268" height="42" rx="21" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
     </g>
 
     <!-- Icons & Minimal Code Details -->
@@ -99,19 +99,17 @@
       <line x1="193" y1="363" x2="189" y2="372" stroke="#2563EB" stroke-width="2" />
 
       <!-- Bottom Pill Bar: Health status bars + Valid green checkmark -->
-      <rect x="188" y="474" width="118" height="8" rx="4" fill="#2563EB" />
-      <rect x="316" y="474" width="54" height="8" rx="4" fill="#94A3B8" />
-      <circle cx="404" cy="478" r="11" fill="#10B981" />
-      <path d="M398.5 478 l4 4 l7 -8" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="188" y="479" width="118" height="8" rx="4" fill="#2563EB" />
+      <rect x="316" y="479" width="54" height="8" rx="4" fill="#94A3B8" />
+      <circle cx="404" cy="483" r="11" fill="#10B981" />
+      <path d="M398.5 483 l4 4 l7 -8" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
     </g>
 
     <!-- Focal Amber Accent Card: Rich Results Valid Badge -->
     <g id="layer-focal-accent" transform="translate(343, 330) rotate(-7 57 36)">
       <rect x="0" y="0" width="114" height="72" rx="14" fill="#F59E0B" stroke="#0F172A" stroke-width="3" />
-      <!-- White checkmark circle inside amber card -->
       <circle cx="30" cy="36" r="14" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5" />
       <path d="M24 36 l4 4 l8 -8" fill="none" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-      <!-- Crisp text-bar representations -->
       <rect x="54" y="25" width="44" height="9" rx="4.5" fill="#0F172A" />
       <rect x="54" y="41" width="32" height="7" rx="3.5" fill="#FFFFFF" />
     </g>
