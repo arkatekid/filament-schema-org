@@ -1,5 +1,7 @@
 # Filament Schema.org
 
+![Filament Schema.org Banner](art/filament-schema-org-banner.png)
+
 **Visual JSON-LD & Structured Data Studio for Filament v5, powered by `spatie/schema-org`.**
 
 [![Latest Version on Packagist](https://img.shields.io/packagist/v/arkatek/filament-schema-org.svg?style=flat-square)](https://packagist.org/packages/arkatek/filament-schema-org)
@@ -9,6 +11,34 @@
 [![Total Downloads](https://img.shields.io/packagist/dt/arkatek/filament-schema-org.svg?style=flat-square)](https://packagist.org/packages/arkatek/filament-schema-org)
 
 `arkatek/filament-schema-org` brings a complete, zero-lock-in Schema.org JSON-LD workflow to Laravel & Filament v5 — combining **code-driven auto-mapping** (`HasSchemaOrg`) with a **visual Filament builder**, **real-time Google Rich Results validation**, **live `@graph` preview**, and **driver-agnostic cached rendering**.
+
+## Screenshots
+
+Automatically adapts to your GitHub Light/Dark theme — every UI component ships with native Filament v5 Dark Mode support.
+
+### Visual Schema Builder, Live Validator & `@graph` Preview
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="art/screenshots/schema-builder-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="art/screenshots/schema-builder-light.png">
+  <img alt="SchemaOrgBuilder with Live Rich Results Validator and JSON-LD @graph Preview" src="art/screenshots/schema-builder-light.png">
+</picture>
+
+### Centralized Schema Markups Resource (Global, Static Pages & All)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="art/screenshots/schema-markups-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="art/screenshots/schema-markups-light.png">
+  <img alt="SchemaMarkupResource with Site Identity, Static Pages, and All Markups tabs" src="art/screenshots/schema-markups-light.png">
+</picture>
+
+### Dashboard Schema Audit Widget
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="art/screenshots/dashboard-widget-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="art/screenshots/dashboard-widget-light.png">
+  <img alt="SchemaAuditWidget displaying Active, Valid, Warnings, and Errors metrics" src="art/screenshots/dashboard-widget-light.png">
+</picture>
 
 ## Features
 

@@ -2,6 +2,11 @@
 
 All notable changes to `filament-schema-org` will be documented in this file.
 
+## v1.0.2 - 2026-12-23
+
+- Added self-contained Light/Dark mode `.fso-*` styling to `validator-panel` and `json-ld-preview` Blade views so `SchemaOrgBuilder` renders cleanly out of the box without requiring a custom Vite theme
+- Added Dark/Light mode UI screenshots (`art/screenshots/`) and banner showcase to `README.md`
+
 ## v1.0.1 - 2026-12-23
 
 - Added support for `spatie/schema-org` `^3.23`, `^4.0`, and `^5.0` (verified on `v5.0.3`)
