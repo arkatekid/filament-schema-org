@@ -8,7 +8,12 @@ use Arkatek\FilamentSchemaOrg\Enums\SchemaScope;
 use Arkatek\FilamentSchemaOrg\Presets\AbstractSchemaPreset;
 use Arkatek\FilamentSchemaOrg\Presets\ArticlePreset;
 use Arkatek\FilamentSchemaOrg\Presets\BreadcrumbListPreset;
+use Arkatek\FilamentSchemaOrg\Presets\CustomJsonLdPreset;
+use Arkatek\FilamentSchemaOrg\Presets\FAQPagePreset;
+use Arkatek\FilamentSchemaOrg\Presets\LocalBusinessPreset;
 use Arkatek\FilamentSchemaOrg\Presets\OrganizationPreset;
+use Arkatek\FilamentSchemaOrg\Presets\ProductPreset;
+use Arkatek\FilamentSchemaOrg\Presets\ServicePreset;
 use Arkatek\FilamentSchemaOrg\Presets\WebSitePreset;
 use Filament\Schemas\Components\Component;
 use InvalidArgumentException;
@@ -28,6 +33,11 @@ class SchemaRegistry
             WebSitePreset::class,
             ArticlePreset::class,
             BreadcrumbListPreset::class,
+            FAQPagePreset::class,
+            ProductPreset::class,
+            ServicePreset::class,
+            LocalBusinessPreset::class,
+            CustomJsonLdPreset::class,
         ]);
     }
 

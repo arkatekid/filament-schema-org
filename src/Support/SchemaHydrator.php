@@ -25,14 +25,14 @@ class SchemaHydrator
      */
     public function hydrateFromArray(string $schemaType, array $payload): Type
     {
+        if ($this->registry !== null && ($hydrated = $this->registry->hydrate($schemaType, $payload)) !== null) {
+            return $hydrated;
+        }
+
         if ($schemaType === 'CustomJsonLd') {
             unset($payload['@context']);
 
             return new RawSchemaType($payload);
-        }
-
-        if ($this->registry !== null && ($hydrated = $this->registry->hydrate($schemaType, $payload)) !== null) {
-            return $hydrated;
         }
 
         $className = 'Spatie\\SchemaOrg\\' . $schemaType;
