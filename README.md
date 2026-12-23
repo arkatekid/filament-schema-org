@@ -239,6 +239,17 @@ $validation = FilamentSchemaOrg::validateModel($article);
 FilamentSchemaOrg::clearCache($article);
 ```
 
+## Migrating from standalone `spatie/schema-org`
+
+If your project already has `spatie/schema-org` installed, **keep it installed** — do not remove it. `arkatek/filament-schema-org` supports `spatie/schema-org` `^3.23`, `^4.0`, and `^5.0` side by side with zero lock-in:
+
+1. **Install the plugin alongside your existing dependency:**
+   ```bash
+   composer require arkatek/filament-schema-org
+   ```
+2. **Move your existing `Schema::*()` builders into your model's `defaultSchemaOrg(): array` method** (implement `HasSchemaOrg` and use `InteractsWithSchemaOrg`) so they automatically join the unified `@graph` and can be overridden from Filament.
+3. **Replace manual `{!! $schema->toScript() !!}` tags in Blade** with `<x-filament-schema-org::head :model="$model ?? null" />` (or `@filamentSchemaOrg($model ?? null)`) to avoid duplicate `<script type="application/ld+json">` output.
+
 ## Built-In Presets
 
 | Preset | Type | Default Scopes | Required Fields |
