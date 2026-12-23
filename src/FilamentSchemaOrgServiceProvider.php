@@ -11,6 +11,7 @@ use Arkatek\FilamentSchemaOrg\Observers\SchemaMarkupObserver;
 use Arkatek\FilamentSchemaOrg\Registry\SchemaRegistry;
 use Arkatek\FilamentSchemaOrg\Support\SchemaHydrator;
 use Arkatek\FilamentSchemaOrg\Testing\TestsFilamentSchemaOrg;
+use Arkatek\FilamentSchemaOrg\Validation\RichResultsValidator;
 use Filament\Support\Assets\AlpineComponent;
 use Filament\Support\Assets\Asset;
 use Filament\Support\Assets\Css;
@@ -73,6 +74,10 @@ class FilamentSchemaOrgServiceProvider extends PackageServiceProvider
             fn ($app): SchemaHydrator => new SchemaHydrator($app->make(SchemaRegistry::class)),
         );
         $this->app->singleton(SchemaGraphCompiler::class);
+        $this->app->singleton(
+            RichResultsValidator::class,
+            fn ($app): RichResultsValidator => new RichResultsValidator($app->make(SchemaRegistry::class)),
+        );
         $this->app->singleton(FilamentSchemaOrg::class);
     }
 

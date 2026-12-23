@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace Arkatek\FilamentSchemaOrg;
 
 use Arkatek\FilamentSchemaOrg\Compiler\SchemaGraphCompiler;
+use Arkatek\FilamentSchemaOrg\Models\SchemaMarkup;
+use Arkatek\FilamentSchemaOrg\Validation\RichResultsValidator;
+use Arkatek\FilamentSchemaOrg\Validation\ValidationResult;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\SchemaOrg\Graph;
 
@@ -12,6 +15,7 @@ class FilamentSchemaOrg
 {
     public function __construct(
         protected SchemaGraphCompiler $compiler = new SchemaGraphCompiler,
+        protected RichResultsValidator $validator = new RichResultsValidator,
     ) {}
 
     /**
@@ -55,5 +59,23 @@ class FilamentSchemaOrg
     public function clearCache(?Model $model = null): void
     {
         $this->compiler->clearCache($model);
+    }
+
+    /**
+     * @param  array<string, mixed>  $payload
+     */
+    public function validatePayload(string $schemaType, array $payload): ValidationResult
+    {
+        return $this->validator->validatePayload($schemaType, $payload);
+    }
+
+    public function validateMarkup(SchemaMarkup $markup): ValidationResult
+    {
+        return $this->validator->validateMarkup($markup);
+    }
+
+    public function validateModel(Model $model): ValidationResult
+    {
+        return $this->validator->validateModel($model);
     }
 }
