@@ -8,6 +8,7 @@ use Arkatek\FilamentSchemaOrg\Commands\FilamentSchemaOrgCommand;
 use Arkatek\FilamentSchemaOrg\Compiler\SchemaGraphCompiler;
 use Arkatek\FilamentSchemaOrg\Models\SchemaMarkup;
 use Arkatek\FilamentSchemaOrg\Observers\SchemaMarkupObserver;
+use Arkatek\FilamentSchemaOrg\Registry\SchemaRegistry;
 use Arkatek\FilamentSchemaOrg\Support\SchemaHydrator;
 use Arkatek\FilamentSchemaOrg\Testing\TestsFilamentSchemaOrg;
 use Filament\Support\Assets\AlpineComponent;
@@ -66,7 +67,11 @@ class FilamentSchemaOrgServiceProvider extends PackageServiceProvider
 
     public function packageRegistered(): void
     {
-        $this->app->singleton(SchemaHydrator::class);
+        $this->app->singleton(SchemaRegistry::class);
+        $this->app->singleton(
+            SchemaHydrator::class,
+            fn ($app): SchemaHydrator => new SchemaHydrator($app->make(SchemaRegistry::class)),
+        );
         $this->app->singleton(SchemaGraphCompiler::class);
         $this->app->singleton(FilamentSchemaOrg::class);
     }

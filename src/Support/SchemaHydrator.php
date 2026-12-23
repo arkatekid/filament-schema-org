@@ -5,11 +5,16 @@ declare(strict_types=1);
 namespace Arkatek\FilamentSchemaOrg\Support;
 
 use Arkatek\FilamentSchemaOrg\Models\SchemaMarkup;
+use Arkatek\FilamentSchemaOrg\Registry\SchemaRegistry;
 use Spatie\SchemaOrg\BaseType;
 use Spatie\SchemaOrg\Type;
 
 class SchemaHydrator
 {
+    public function __construct(
+        protected ?SchemaRegistry $registry = null,
+    ) {}
+
     public function hydrate(SchemaMarkup $markup): Type
     {
         return $this->hydrateFromArray($markup->schema_type, $markup->payload);
@@ -24,6 +29,10 @@ class SchemaHydrator
             unset($payload['@context']);
 
             return new RawSchemaType($payload);
+        }
+
+        if ($this->registry !== null && ($hydrated = $this->registry->hydrate($schemaType, $payload)) !== null) {
+            return $hydrated;
         }
 
         $className = 'Spatie\\SchemaOrg\\' . $schemaType;
