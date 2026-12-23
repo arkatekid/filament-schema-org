@@ -7,7 +7,13 @@
         "filamentphp",
         "filament",
         "filament-plugin",
-        "filament-schema-org"
+        "filament-v5",
+        "filament-schema-org",
+        "schema-org",
+        "json-ld",
+        "structured-data",
+        "seo",
+        "rich-results"
     ],
     "homepage": "https://github.com/arkatekid/filament-schema-org",
     "support": {
