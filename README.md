@@ -1,68 +1,264 @@
-# Visual JSON-LD & Structured Data Studio for Filament v5, powered by spatie/schema-org.
+# Filament Schema.org
+
+**Visual JSON-LD & Structured Data Studio for Filament v5, powered by `spatie/schema-org`.**
 
 [![Latest Version on Packagist](https://img.shields.io/packagist/v/arkatek/filament-schema-org.svg?style=flat-square)](https://packagist.org/packages/arkatek/filament-schema-org)
-[![GitHub Tests Action Status](https://img.shields.io/github/actions/workflow/status/arkatekid/filament-schema-org/run-tests.yml?branch=main&label=tests&style=flat-square)](https://github.com/arkatekid/filament-schema-org/actions?query=workflow%3Arun-tests+branch%3Amain)
-[![GitHub Code Style Action Status](https://img.shields.io/github/actions/workflow/status/arkatekid/filament-schema-org/fix-php-code-style-issues.yml?branch=main&label=code%20style&style=flat-square)](https://github.com/arkatekid/filament-schema-org/actions?query=workflow%3A"Fix+PHP+code+styling"+branch%3Amain)
+[![GitHub Tests Action Status](https://img.shields.io/github/actions/workflow/status/arkatekid/filament-schema-org/tests.yml?branch=main&label=tests&style=flat-square)](https://github.com/arkatekid/filament-schema-org/actions?query=workflow%3Atests+branch%3Amain)
+[![PHPStan](https://img.shields.io/github/actions/workflow/status/arkatekid/filament-schema-org/phpstan.yml?branch=main&label=phpstan&style=flat-square)](https://github.com/arkatekid/filament-schema-org/actions?query=workflow%3Aphpstan+branch%3Amain)
+[![GitHub Code Style Action Status](https://img.shields.io/github/actions/workflow/status/arkatekid/filament-schema-org/fix-code-style.yml?branch=main&label=code%20style&style=flat-square)](https://github.com/arkatekid/filament-schema-org/actions?query=workflow%3Afix-code-style+branch%3Amain)
 [![Total Downloads](https://img.shields.io/packagist/dt/arkatek/filament-schema-org.svg?style=flat-square)](https://packagist.org/packages/arkatek/filament-schema-org)
 
+`arkatek/filament-schema-org` brings a complete, zero-lock-in Schema.org JSON-LD workflow to Laravel & Filament v5 — combining **code-driven auto-mapping** (`HasSchemaOrg`) with a **visual Filament builder**, **real-time Google Rich Results validation**, **live `@graph` preview**, and **driver-agnostic cached rendering**.
 
+## Features
 
-This is where your description should go. Limit it to a paragraph or two. Consider adding a small example.
+- **Dual-Mode Experience**: Auto-generate defaults from Eloquent models via `HasSchemaOrg` and override/extend them visually inside Filament.
+- **Single Connected `@graph`**: Merges Global (`Organization`, `WebSite`), Static Route, Model default, DB override, and auto `BreadcrumbList` entities into one `Spatie\SchemaOrg\Graph` with consistent `@id` links.
+- **9 Built-In Presets + Extensible Registry**: Ships with `Organization`, `WebSite`, `Article`/`BlogPosting`/`NewsArticle`, `BreadcrumbList`, `FAQPage`, `Product`, `Service`, `LocalBusiness`, and `CustomJsonLd`. Extend `AbstractSchemaPreset` to register your own.
+- **Real-Time `RichResultsValidator`**: Classifies entries as `Valid`, `Warning` (missing recommended fields), `Error` (missing required fields / invalid JSON), or `Missing`.
+- **1-Line Filament v5 UI**: Drop in `SchemaOrgBuilder::make()`, `SchemaHealthColumn::make()`, `SchemaMarkupResource`, and `SchemaAuditWidget`.
+- **1-Line Frontend Rendering**: `<x-filament-schema-org::head :model="$article" />` or `@filamentSchemaOrg($article)` with XSS-safe `JSON_HEX_TAG` encoding and optional CSP `nonce`.
+- **Automatic Cache Invalidation**: Driver-agnostic versioned caching automatically invalidated via `SchemaMarkupObserver` and model lifecycle hooks.
+- **Native Dark Mode & i18n**: Ships with complete English (`en`) and Indonesian (`id`) translations.
 
 ## Installation
 
-You can install the package via composer:
+Install the package via Composer:
 
 ```bash
 composer require arkatek/filament-schema-org
 ```
 
-> [!IMPORTANT]
-> If you have not set up a custom theme and are using Filament Panels follow the instructions in the [Filament Docs](https://filamentphp.com/docs/4.x/styling/overview#creating-a-custom-theme) first.
-
-After setting up a custom theme add the plugin's views to your theme css file or your app's css file if using the standalone packages.
-
-```css
-@source '../../../../vendor/arkatek/filament-schema-org/resources/**/*.blade.php';
-```
-
-You can publish and run the migrations with:
+Publish and run the migrations:
 
 ```bash
 php artisan vendor:publish --tag="filament-schema-org-migrations"
 php artisan migrate
 ```
 
-You can publish the config file with:
+Publish the configuration file:
 
 ```bash
 php artisan vendor:publish --tag="filament-schema-org-config"
 ```
 
-Optionally, you can publish the views using
+Optionally publish the views or translations:
 
 ```bash
 php artisan vendor:publish --tag="filament-schema-org-views"
+php artisan vendor:publish --tag="filament-schema-org-translations"
 ```
 
-This is the contents of the published config file:
+If you are using a custom Filament theme, include the package's Blade views in your theme CSS:
+
+```css
+@source '../../../../vendor/arkatek/filament-schema-org/resources/**/*.blade.php';
+```
+
+### Configuration (`config/schema-org.php`)
 
 ```php
 return [
+    'table_name' => 'schema_markups',
+
+    'auto_breadcrumbs' => true,
+
+    'cache' => [
+        'enabled' => true,
+        'store' => null,
+        'ttl' => 3600,
+        'prefix' => 'filament_schema_org',
+    ],
 ];
+```
+
+### Register the Plugin
+
+Register `FilamentSchemaOrgPlugin` inside your Filament `PanelProvider`:
+
+```php
+use Arkatek\FilamentSchemaOrg\FilamentSchemaOrgPlugin;
+use Filament\Panel;
+
+public function panel(Panel $panel): Panel
+{
+    return $panel
+        // ...
+        ->plugins([
+            FilamentSchemaOrgPlugin::make()
+                ->navigationGroup('SEO')
+                ->navigationSort(10)
+                ->registerResource(true)
+                ->registerWidget(true)
+                ->schemas([
+                    // CustomPreset::class,
+                ]),
+        ]);
+}
 ```
 
 ## Usage
 
+### 1. Code-Driven Model Mapping
+
+Implement `HasSchemaOrg` and use the `InteractsWithSchemaOrg` trait on any Eloquent model:
+
 ```php
-$filamentSchemaOrg = new Arkatek\FilamentSchemaOrg();
-echo $filamentSchemaOrg->echoPhrase('Hello, Arkatek!');
+use Arkatek\FilamentSchemaOrg\Concerns\InteractsWithSchemaOrg;
+use Arkatek\FilamentSchemaOrg\Contracts\HasSchemaOrg;
+use Illuminate\Database\Eloquent\Model;
+use Spatie\SchemaOrg\Schema;
+
+class Article extends Model implements HasSchemaOrg
+{
+    use InteractsWithSchemaOrg;
+
+    public function defaultSchemaOrg(): array
+    {
+        return [
+            Schema::article()
+                ->headline($this->title)
+                ->description($this->excerpt)
+                ->author(Schema::person()->name($this->author_name))
+                ->datePublished($this->published_at)
+                ->dateModified($this->updated_at),
+        ];
+    }
+}
 ```
 
-## Testing
+### 2. Visual Builder in Filament Resource Forms
+
+Drop `SchemaOrgBuilder::make()` into any Filament v5 Resource form:
+
+```php
+use Arkatek\FilamentSchemaOrg\Forms\Components\SchemaOrgBuilder;
+
+SchemaOrgBuilder::make()
+    ->columnSpanFull();
+```
+
+### 3. Health Column in Filament Tables
+
+Display a color-coded status badge (`Valid`, `N Warnings`, `N Errors`, or `Missing`) with full diagnostic tooltips:
+
+```php
+use Arkatek\FilamentSchemaOrg\Tables\Columns\SchemaHealthColumn;
+
+SchemaHealthColumn::make();
+```
+
+### 4. Centralized Global & Static Route Management
+
+`SchemaMarkupResource` is automatically registered under the `SEO` navigation group with tabs for **Site Identity (Global)**, **Static Pages**, and **All Markups**. `SchemaAuditWidget` summarizes active, valid, warning, and error counts on the dashboard.
+
+Authorization follows standard Laravel policies automatically:
+
+```php
+use App\Policies\SchemaMarkupPolicy;
+use Arkatek\FilamentSchemaOrg\Models\SchemaMarkup;
+use Illuminate\Support\Facades\Gate;
+
+Gate::policy(SchemaMarkup::class, SchemaMarkupPolicy::class);
+```
+
+### 5. Frontend Blade Rendering
+
+Render the compiled, XSS-safe `<script type="application/ld+json">` tag inside your `<head>`:
+
+```blade
+{{-- Blade Component --}}
+<x-filament-schema-org::head :model="$article ?? null" />
+
+{{-- With optional CSP nonce & custom breadcrumbs --}}
+<x-filament-schema-org::head
+    :model="$article"
+    :breadcrumbs="[['name' => 'Home', 'url' => url('/')], ['name' => $article->title]]"
+    nonce="{{ $cspNonce }}"
+/>
+
+{{-- Or Blade Directive --}}
+@filamentSchemaOrg($article ?? null)
+```
+
+### 6. Custom Schema Presets
+
+Extend `AbstractSchemaPreset` and register your class via `->schemas([...])` on `FilamentSchemaOrgPlugin`:
+
+```php
+use Arkatek\FilamentSchemaOrg\Presets\AbstractSchemaPreset;
+use Filament\Forms\Components\TextInput;
+use Spatie\SchemaOrg\Schema;
+use Spatie\SchemaOrg\Type;
+
+class CoursePreset extends AbstractSchemaPreset
+{
+    public static function type(): string
+    {
+        return 'Course';
+    }
+
+    public static function label(): string
+    {
+        return 'Course';
+    }
+
+    public static function description(): string
+    {
+        return 'Online or offline course structured data.';
+    }
+
+    public static function requiredFields(): array
+    {
+        return ['name'];
+    }
+
+    public static function formSchema(): array
+    {
+        return [
+            TextInput::make('name')->required(),
+        ];
+    }
+
+    public static function hydrate(array $payload): Type
+    {
+        return Schema::course()->name((string) ($payload['name'] ?? ''));
+    }
+}
+```
+
+### 7. Programmatic API (Facade)
+
+```php
+use Arkatek\FilamentSchemaOrg\Facades\FilamentSchemaOrg;
+
+$graph = FilamentSchemaOrg::compile($article);
+$array = FilamentSchemaOrg::compileToArray($article);
+$script = FilamentSchemaOrg::compileToScript($article, nonce: 'abc123');
+$validation = FilamentSchemaOrg::validateModel($article);
+FilamentSchemaOrg::clearCache($article);
+```
+
+## Built-In Presets
+
+| Preset | Type | Default Scopes | Required Fields |
+| :--- | :--- | :--- | :--- |
+| `OrganizationPreset` | `Organization` | Global, Route, Model | `name`, `url` |
+| `WebSitePreset` | `WebSite` | Global, Route | `name`, `url` |
+| `ArticlePreset` | `Article` (`BlogPosting`, `NewsArticle`) | Model, Route | `headline`, `author_name`, `date_published` |
+| `BreadcrumbListPreset` | `BreadcrumbList` | Route, Model | `items` |
+| `FAQPagePreset` | `FAQPage` | Model, Route | `questions` |
+| `ProductPreset` | `Product` | Model, Route | `name`, `price`, `currency` |
+| `ServicePreset` | `Service` | Model, Route | `name` |
+| `LocalBusinessPreset` | `LocalBusiness` | Global, Route, Model | `name`, `street_address`, `address_locality` |
+| `CustomJsonLdPreset` | `CustomJsonLd` | Global, Route, Model | `json` |
+
+## Testing & Quality
 
 ```bash
 composer test
+composer analyse
+composer test:lint
 ```
 
 ## Changelog
@@ -80,6 +276,7 @@ Please review [our security policy](.github/SECURITY.md) on how to report securi
 ## Credits
 
 - [Raka Haikal](https://github.com/arkatekid)
+- [PT Arka Inovasi Teknologi (Arkatek)](https://arkatek.co.id)
 - [All Contributors](../../contributors)
 
 ## License
