@@ -2,6 +2,17 @@
 
 All notable changes to `filament-schema-org` will be documented in this file.
 
+## v1.3.0 - Visual JSON-LD Studio & SERP Simulator - 2026-12-24
+
+- Added Full-Page Merged `@graph` Live Preview (`SchemaGraphCompiler::compileWithLiveOverrides()`) inside `SchemaOrgBuilder`
+- Added Visual `@id` & Node Graph Relationship Inspector (`GraphInspector`) highlighting outgoing/incoming links and unresolved `@id` references
+- Upgraded `json-ld-preview` into a 4-tab Visual Studio (`Entity JSON-LD`, `Full Page @graph`, `Google SERP Preview`, and `@id Inspector`) with Light & Dark mode support
+- Added Schema Completeness Progress Bar (`ValidationResult::$completeness`) and Click-to-Focus Error/Warning jump links in `validator-panel`
+- Added `Fill from Model` and `Load Template` actions (`ModelSchemaExtractor`) with confirmation inside `SchemaOrgBuilder`
+- Added SSRF-safe `Import JSON-LD` action (`JsonLdImporter`) supporting raw JSON, HTML `<script type="application/ld+json">`, `@graph`, and public URL fetching in `SchemaOrgBuilder` and `ListSchemaMarkups`
+
+**Full Changelog**: https://github.com/arkatekid/filament-schema-org/compare/v1.2.0...v1.3.0
+
 ## v1.3.0 - 2026-12-24
 
 - Added Full-Page Merged `@graph` Live Preview (`SchemaGraphCompiler::compileWithLiveOverrides()`) inside `SchemaOrgBuilder`
