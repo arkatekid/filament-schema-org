@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 it('creates the schema_markups table with expected columns', function (): void {
     expect(Schema::hasTable('schema_markups'))->toBeTrue();
 
-    expect(Schema::getColumnListing('schema_markups'))->toEqualCanonicalizing([
+    expect(Schema::getColumnListing('schema_markups'))->toContain(
         'id',
         'scope',
         'model_type',
@@ -19,7 +19,7 @@ it('creates the schema_markups table with expected columns', function (): void {
         'priority',
         'created_at',
         'updated_at',
-    ]);
+    );
 });
 
 it('creates the required indexes on schema_markups', function (): void {

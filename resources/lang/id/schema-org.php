@@ -430,5 +430,69 @@ return [
                 'helper' => 'Opsi lanjutan: tempel objek JSON-LD valid dengan properti @type. Jangan sertakan tag <script> atau @context.',
             ],
         ],
+
+        'course' => [
+            'name' => ['label' => 'Nama Kursus / Kelas', 'placeholder' => 'Mastery Laravel & Filament', 'helper' => 'Judul jelas kursus, bootcamp, atau workshop.'],
+            'description' => ['label' => 'Deskripsi Kursus', 'placeholder' => 'Pelatihan praktik Laravel modern, Livewire, dan Filament...', 'helper' => 'Ringkasan materi yang akan dipelajari peserta.'],
+            'provider_name' => ['label' => 'Nama Penyelenggara', 'placeholder' => 'Arkatek Academy', 'helper' => 'Lembaga, perusahaan, atau pengajar penyelenggara kelas.'],
+            'provider_url' => ['label' => 'URL Penyelenggara', 'placeholder' => 'https://contoh.co.id', 'helper' => 'Opsional: tautan beranda penyelenggara.'],
+            'url' => ['label' => 'URL Pendaftaran Kursus', 'placeholder' => 'https://contoh.co.id/kelas/laravel', 'helper' => 'Tautan langsung ke halaman pendaftaran kursus.'],
+            'price' => ['label' => 'Biaya Kursus', 'placeholder' => '1500000', 'helper' => 'Angka saja tanpa simbol mata uang (isi 0 jika gratis).'],
+            'currency' => ['label' => 'Kode Mata Uang', 'placeholder' => 'IDR', 'helper' => 'Kode mata uang ISO-4217 3 huruf (mis. IDR, USD).'],
+        ],
+
+        'event' => [
+            'name' => ['label' => 'Nama Acara', 'placeholder' => 'Laravel Indonesia Meetup', 'helper' => 'Judul resmi acara, seminar, atau webinar.'],
+            'start_date' => ['label' => 'Waktu Mulai', 'placeholder' => 'Pilih waktu mulai', 'helper' => 'Tanggal dan jam acara dimulai.'],
+            'end_date' => ['label' => 'Waktu Selesai', 'placeholder' => 'Pilih waktu selesai', 'helper' => 'Opsional: tanggal dan jam acara berakhir.'],
+            'location_name' => ['label' => 'Nama Lokasi / Tempat', 'placeholder' => 'Jakarta Convention Center atau Online', 'helper' => 'Nama gedung atau tulis "Online" untuk acara daring.'],
+            'location_address' => ['label' => 'Alamat Lokasi', 'placeholder' => 'Jl. Gatot Subroto, Jakarta', 'helper' => 'Alamat lengkap untuk acara luring/offline.'],
+            'description' => ['label' => 'Deskripsi Acara', 'placeholder' => 'Pertemuan komunitas membahas Laravel 12 & Filament v5...', 'helper' => 'Ringkasan agenda atau pembicara acara.'],
+            'image' => ['label' => 'URL Poster Acara', 'placeholder' => 'https://contoh.co.id/event.jpg', 'helper' => 'Opsional: gambar banner atau poster acara.'],
+            'url' => ['label' => 'URL Registrasi', 'placeholder' => 'https://contoh.co.id/acara/meetup', 'helper' => 'Tautan untuk pendaftaran atau pembelian tiket.'],
+            'price' => ['label' => 'Harga Tiket', 'placeholder' => '0', 'helper' => 'Angka saja (isi 0 jika acara gratis).'],
+            'currency' => ['label' => 'Kode Mata Uang', 'placeholder' => 'IDR', 'helper' => 'Kode mata uang ISO-4217 3 huruf (mis. IDR, USD).'],
+        ],
+
+        'how_to' => [
+            'name' => ['label' => 'Judul Panduan', 'placeholder' => 'Cara Memasang Filament Schema.org', 'helper' => 'Judul yang menjelaskan tugas dari panduan ini.'],
+            'description' => ['label' => 'Gambaran Singkat', 'placeholder' => 'Langkah-langkah memasang JSON-LD di Filament v5...', 'helper' => 'Pengantar singkat mengenai hasil akhir panduan.'],
+            'steps' => ['label' => 'Langkah-Langkah', 'helper' => 'Susun setiap instruksi sesuai urutan yang harus diikuti pembaca.'],
+            'step_name' => ['label' => 'Judul Langkah', 'placeholder' => 'Pasang lewat Composer', 'helper' => 'Judul pendek untuk langkah ini.'],
+            'step_text' => ['label' => 'Instruksi Langkah', 'placeholder' => 'Jalankan composer require arkatek/filament-schema-org di root proyek Anda.', 'helper' => 'Penjelasan jelas tindakan pada langkah ini.'],
+            'total_time' => ['label' => 'Estimasi Durasi', 'placeholder' => 'PT15M', 'helper' => 'Format durasi ISO-8601 (mis. PT15M = 15 menit, PT1H = 1 jam).'],
+            'image' => ['label' => 'URL Gambar Utama', 'placeholder' => 'https://contoh.co.id/howto.jpg', 'helper' => 'Opsional: gambar yang memperlihatkan hasil akhir.'],
+        ],
+
+        'software_application' => [
+            'name' => ['label' => 'Nama Aplikasi / Software', 'placeholder' => 'Filament Schema.org', 'helper' => 'Nama resmi software, SaaS, atau plugin Anda.'],
+            'application_category' => ['label' => 'Kategori Aplikasi', 'placeholder' => 'DeveloperApplication', 'helper' => 'Mis. BusinessApplication, DeveloperApplication, atau EducationalApplication.'],
+            'operating_system' => ['label' => 'Sistem Operasi / Platform', 'placeholder' => 'Web, Linux, Windows, macOS', 'helper' => 'Platform atau lingkungan yang didukung.'],
+            'url' => ['label' => 'URL Produk', 'placeholder' => 'https://contoh.co.id', 'helper' => 'Tautan halaman utama atau repositori resmi.'],
+            'description' => ['label' => 'Deskripsi', 'placeholder' => 'Visual JSON-LD Studio untuk Filament v5...', 'helper' => 'Ringkasan singkat fungsi software ini.'],
+            'price' => ['label' => 'Harga', 'placeholder' => '0', 'helper' => 'Angka saja (isi 0 untuk aplikasi gratis/open-source).'],
+            'currency' => ['label' => 'Kode Mata Uang', 'placeholder' => 'USD', 'helper' => 'Kode mata uang ISO-4217 3 huruf (mis. USD, IDR).'],
+            'download_url' => ['label' => 'URL Unduh / Instalasi', 'placeholder' => 'https://packagist.org/packages/arkatek/filament-schema-org', 'helper' => 'Opsional: tautan langsung unduhan atau marketplace.'],
+        ],
+
+        'review' => [
+            'item_name' => ['label' => 'Nama Item yang Diulas', 'placeholder' => 'Paket Website Arkatek', 'helper' => 'Nama produk, layanan, atau bisnis yang diulas.'],
+            'author_name' => ['label' => 'Nama Pemberi Ulasan', 'placeholder' => 'Budi Santoso', 'helper' => 'Nama pelanggan atau penulis ulasan.'],
+            'rating_value' => ['label' => 'Nilai Rating', 'placeholder' => '5', 'helper' => 'Skor rating angka (mis. 4.8 atau 5).'],
+            'best_rating' => ['label' => 'Skala Maksimal', 'placeholder' => '5', 'helper' => 'Nilai tertinggi pada skala rating (default 5).'],
+            'worst_rating' => ['label' => 'Skala Minimal', 'placeholder' => '1', 'helper' => 'Nilai terendah pada skala rating (default 1).'],
+            'review_body' => ['label' => 'Isi Ulasan / Testimoni', 'placeholder' => 'Pengerjaan cepat dan arsitektur Laravel sangat rapi.', 'helper' => 'Kutipan asli testimoni dari pelanggan.'],
+            'rating_count' => ['label' => 'Total Jumlah Ulasan', 'placeholder' => '24', 'helper' => 'Opsional: total ulasan untuk membentuk AggregateRating.'],
+        ],
+
+        'video_object' => [
+            'name' => ['label' => 'Judul Video', 'placeholder' => 'Memulai Filament v5', 'helper' => 'Judul video yang ditampilkan kepada penonton.'],
+            'description' => ['label' => 'Deskripsi Video', 'placeholder' => 'Panduan singkat membuat data terstruktur di Filament v5...', 'helper' => 'Ringkasan singkat isi video.'],
+            'thumbnail_url' => ['label' => 'URL Gambar Thumbnail', 'placeholder' => 'https://contoh.co.id/thumb.jpg', 'helper' => 'Gambar pratinjau video beresolusi tinggi.'],
+            'upload_date' => ['label' => 'Tanggal Unggah', 'placeholder' => 'Pilih tanggal unggah', 'helper' => 'Tanggal video pertama kali dipublikasikan.'],
+            'duration' => ['label' => 'Durasi', 'placeholder' => 'PT5M30S', 'helper' => 'Format durasi ISO-8601 (mis. PT5M30S = 5 menit 30 detik).'],
+            'content_url' => ['label' => 'URL File Video Langsung', 'placeholder' => 'https://cdn.contoh.co.id/video.mp4', 'helper' => 'Opsional: tautan langsung ke file video.'],
+            'embed_url' => ['label' => 'URL Embed', 'placeholder' => 'https://www.youtube.com/embed/...', 'helper' => 'Opsional: URL iframe embed (YouTube/Vimeo).'],
+        ],
     ],
 ];

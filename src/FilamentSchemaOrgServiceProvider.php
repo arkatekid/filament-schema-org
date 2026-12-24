@@ -180,6 +180,7 @@ class FilamentSchemaOrgServiceProvider extends PackageServiceProvider
     {
         return [
             'create_schema_markups_table',
+            'add_enterprise_columns_to_schema_markups_table',
         ];
     }
 }

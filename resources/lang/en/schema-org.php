@@ -430,5 +430,69 @@ return [
                 'helper' => 'Advanced option: paste any valid JSON-LD object with a @type property. Do not include <script> tags or @context.',
             ],
         ],
+
+        'course' => [
+            'name' => ['label' => 'Course Name', 'placeholder' => 'Laravel & Filament Mastery', 'helper' => 'Clear title of the course or workshop.'],
+            'description' => ['label' => 'Course Description', 'placeholder' => 'Hands-on training covering modern Laravel, Livewire, and Filament...', 'helper' => 'Summary of what students will learn.'],
+            'provider_name' => ['label' => 'Provider Name', 'placeholder' => 'Arkatek Academy', 'helper' => 'School, company, or instructor offering this course.'],
+            'provider_url' => ['label' => 'Provider URL', 'placeholder' => 'https://example.com', 'helper' => 'Optional homepage link of the course provider.'],
+            'url' => ['label' => 'Course URL', 'placeholder' => 'https://example.com/courses/laravel', 'helper' => 'Direct link to the course enrollment page.'],
+            'price' => ['label' => 'Course Price', 'placeholder' => '1500000', 'helper' => 'Numbers only without currency symbols (use 0 if free).'],
+            'currency' => ['label' => 'Currency Code', 'placeholder' => 'IDR', 'helper' => '3-letter ISO-4217 currency code (e.g., IDR, USD).'],
+        ],
+
+        'event' => [
+            'name' => ['label' => 'Event Name', 'placeholder' => 'Laravel Indonesia Meetup', 'helper' => 'Official title of the event or webinar.'],
+            'start_date' => ['label' => 'Start Date & Time', 'placeholder' => 'Select start date', 'helper' => 'When the event begins.'],
+            'end_date' => ['label' => 'End Date & Time', 'placeholder' => 'Select end date', 'helper' => 'Optional end date and time.'],
+            'location_name' => ['label' => 'Venue / Location Name', 'placeholder' => 'Jakarta Convention Center or Online', 'helper' => 'Name of the venue or "Online" for virtual events.'],
+            'location_address' => ['label' => 'Venue Address', 'placeholder' => 'Jl. Gatot Subroto, Jakarta', 'helper' => 'Street address for in-person events.'],
+            'description' => ['label' => 'Event Description', 'placeholder' => 'Community meetup discussing Laravel 12 & Filament v5...', 'helper' => 'Short summary of the agenda or speakers.'],
+            'image' => ['label' => 'Event Poster URL', 'placeholder' => 'https://example.com/event.jpg', 'helper' => 'Optional banner or poster image for the event.'],
+            'url' => ['label' => 'Event Registration URL', 'placeholder' => 'https://example.com/events/meetup', 'helper' => 'Link where attendees can RSVP or buy tickets.'],
+            'price' => ['label' => 'Ticket Price', 'placeholder' => '0', 'helper' => 'Numbers only (use 0 for free admission).'],
+            'currency' => ['label' => 'Currency Code', 'placeholder' => 'IDR', 'helper' => '3-letter ISO-4217 currency code (e.g., IDR, USD).'],
+        ],
+
+        'how_to' => [
+            'name' => ['label' => 'Guide Title', 'placeholder' => 'How to Install Filament Schema.org', 'helper' => 'Title describing the task this guide accomplishes.'],
+            'description' => ['label' => 'Overview', 'placeholder' => 'Step-by-step instructions to add JSON-LD to Filament v5...', 'helper' => 'Brief intro explaining the end result.'],
+            'steps' => ['label' => 'Steps', 'helper' => 'List each instruction in the exact order readers should follow.'],
+            'step_name' => ['label' => 'Step Title', 'placeholder' => 'Install via Composer', 'helper' => 'Short heading for this step.'],
+            'step_text' => ['label' => 'Step Instructions', 'placeholder' => 'Run composer require arkatek/filament-schema-org in your project root.', 'helper' => 'Clear explanation of what to do in this step.'],
+            'total_time' => ['label' => 'Estimated Duration', 'placeholder' => 'PT15M', 'helper' => 'ISO-8601 duration format (e.g., PT15M = 15 minutes, PT1H = 1 hour).'],
+            'image' => ['label' => 'Cover Image URL', 'placeholder' => 'https://example.com/howto.jpg', 'helper' => 'Optional image showing the final result.'],
+        ],
+
+        'software_application' => [
+            'name' => ['label' => 'App / Software Name', 'placeholder' => 'Filament Schema.org', 'helper' => 'Official name of your software or plugin.'],
+            'application_category' => ['label' => 'Application Category', 'placeholder' => 'DeveloperApplication', 'helper' => 'Category such as BusinessApplication, DeveloperApplication, or EducationalApplication.'],
+            'operating_system' => ['label' => 'Operating System / Platform', 'placeholder' => 'Web, Linux, Windows, macOS', 'helper' => 'Supported platforms or environments.'],
+            'url' => ['label' => 'Product URL', 'placeholder' => 'https://example.com', 'helper' => 'Official landing page or repository URL.'],
+            'description' => ['label' => 'Description', 'placeholder' => 'Visual JSON-LD Studio for Filament v5...', 'helper' => 'Short summary of what the software does.'],
+            'price' => ['label' => 'Price', 'placeholder' => '0', 'helper' => 'Numbers only (use 0 for free/open-source apps).'],
+            'currency' => ['label' => 'Currency Code', 'placeholder' => 'USD', 'helper' => '3-letter ISO-4217 currency code (e.g., USD, IDR).'],
+            'download_url' => ['label' => 'Download / Install URL', 'placeholder' => 'https://packagist.org/packages/arkatek/filament-schema-org', 'helper' => 'Optional direct download or store page URL.'],
+        ],
+
+        'review' => [
+            'item_name' => ['label' => 'Reviewed Item Name', 'placeholder' => 'Arkatek Web Package', 'helper' => 'Name of the product, service, or business being reviewed.'],
+            'author_name' => ['label' => 'Reviewer Name', 'placeholder' => 'Budi Santoso', 'helper' => 'Name of the customer or author who wrote the review.'],
+            'rating_value' => ['label' => 'Rating Score', 'placeholder' => '5', 'helper' => 'Numeric rating score (e.g., 4.8 or 5).'],
+            'best_rating' => ['label' => 'Maximum Rating Scale', 'placeholder' => '5', 'helper' => 'Highest possible score on your scale (default 5).'],
+            'worst_rating' => ['label' => 'Minimum Rating Scale', 'placeholder' => '1', 'helper' => 'Lowest possible score on your scale (default 1).'],
+            'review_body' => ['label' => 'Review Text', 'placeholder' => 'Fast delivery and clean Laravel architecture.', 'helper' => 'Actual quote or testimonial text from the reviewer.'],
+            'rating_count' => ['label' => 'Total Review Count', 'placeholder' => '24', 'helper' => 'Optional total number of reviews to generate AggregateRating.'],
+        ],
+
+        'video_object' => [
+            'name' => ['label' => 'Video Title', 'placeholder' => 'Getting Started with Filament v5', 'helper' => 'Title of the video as displayed to viewers.'],
+            'description' => ['label' => 'Video Description', 'placeholder' => 'Quick walkthrough of building structured data in Filament v5...', 'helper' => 'Short summary of what the video covers.'],
+            'thumbnail_url' => ['label' => 'Thumbnail Image URL', 'placeholder' => 'https://example.com/thumb.jpg', 'helper' => 'High-resolution preview image for the video.'],
+            'upload_date' => ['label' => 'Upload Date', 'placeholder' => 'Select upload date', 'helper' => 'Date when the video was first published.'],
+            'duration' => ['label' => 'Duration', 'placeholder' => 'PT5M30S', 'helper' => 'ISO-8601 duration (e.g., PT5M30S = 5 min 30 sec).'],
+            'content_url' => ['label' => 'Direct Video URL', 'placeholder' => 'https://cdn.example.com/video.mp4', 'helper' => 'Optional direct link to the video file.'],
+            'embed_url' => ['label' => 'Embed URL', 'placeholder' => 'https://www.youtube.com/embed/...', 'helper' => 'Optional iframe embed URL (YouTube/Vimeo).'],
+        ],
     ],
 ];

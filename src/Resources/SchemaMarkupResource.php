@@ -124,6 +124,12 @@ class SchemaMarkupResource extends Resource
                         ->helperText('Lower numbers are merged first inside the @graph.')
                         ->numeric()
                         ->default(0),
+                    TextInput::make('locale')
+                        ->label('Locale')
+                        ->placeholder('id')
+                        ->helperText('Leave blank to apply to all languages, or enter a locale code such as en, id, or ar.')
+                        ->maxLength(12)
+                        ->visible(fn (): bool => (bool) config('schema-org.localization.enabled', false)),
                 ])
                 ->columns(2),
             Section::make('Schema Properties')
@@ -168,6 +174,10 @@ class SchemaMarkupResource extends Resource
                 ToggleColumn::make('is_active')
                     ->label(__('filament-schema-org::schema-org.builder.active'))
                     ->sortable(),
+                TextColumn::make('locale')
+                    ->badge()
+                    ->placeholder('All')
+                    ->visible(fn (): bool => (bool) config('schema-org.localization.enabled', false)),
                 TextColumn::make('priority')
                     ->sortable(),
             ])

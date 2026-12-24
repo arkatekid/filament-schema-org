@@ -8,6 +8,7 @@ use Arkatek\FilamentSchemaOrg\Contracts\HasSchemaOrg;
 use Arkatek\FilamentSchemaOrg\Enums\SchemaHealthStatus;
 use Arkatek\FilamentSchemaOrg\Models\SchemaMarkup;
 use Arkatek\FilamentSchemaOrg\Registry\SchemaRegistry;
+use Arkatek\FilamentSchemaOrg\Support\GraphInspector;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 use Spatie\SchemaOrg\BaseType;
@@ -134,6 +135,8 @@ class RichResultsValidator
             }
         }
 
+        $this->validateFormats($schemaType, $payload, $errors, $warnings);
+
         $status = $this->resolveStatus($errors, $warnings);
         $totalChecks = 0;
 
@@ -160,6 +163,136 @@ class RichResultsValidator
     public function validateMarkup(SchemaMarkup $markup): ValidationResult
     {
         return $this->validatePayload($markup->schema_type, $markup->payload);
+    }
+
+    /**
+     * Validate an entire compiled JSON-LD @graph including broken @id references.
+     *
+     * @param  array<string, mixed>  $compiledGraph
+     */
+    public function validateGraph(array $compiledGraph): ValidationResult
+    {
+        $errors = [];
+        $warnings = [];
+
+        $nodes = $compiledGraph['@graph'] ?? [];
+
+        if (is_array($nodes)) {
+            foreach ($nodes as $node) {
+                if (! is_array($node)) {
+                    continue;
+                }
+
+                $type = $node['@type'] ?? null;
+
+                if (! is_string($type) || $type === '') {
+                    continue;
+                }
+
+                /** @var array<string, mixed> $node */
+                $nodeResult = $this->validatePayload($type, $node);
+                array_push($errors, ...$nodeResult->errors);
+                array_push($warnings, ...$nodeResult->warnings);
+            }
+        }
+
+        $inspection = GraphInspector::inspect($compiledGraph);
+
+        foreach ($inspection['broken_references'] as $broken) {
+            $errors[] = new ValidationIssue(
+                severity: 'error',
+                field: '@id',
+                message: "Unresolved @id reference [{$broken['target_id']}] on {$broken['source_type']}.{$broken['property']}.",
+                schemaType: $broken['source_type'],
+            );
+        }
+
+        return new ValidationResult(
+            status: $this->resolveStatus($errors, $warnings),
+            errors: $errors,
+            warnings: $warnings,
+            schemaType: '@graph',
+            completeness: $errors === [] ? ($warnings === [] ? 100 : 80) : 50,
+        );
+    }
+
+    /**
+     * @param  array<string, mixed>  $payload
+     * @param  list<ValidationIssue>  $errors
+     * @param  list<ValidationIssue>  $warnings
+     */
+    protected function validateFormats(string $schemaType, array $payload, array &$errors, array &$warnings): void
+    {
+        $urlFields = ['url', 'logo', 'author_url', 'offer_url', 'provider_url', 'has_map', 'content_url', 'embed_url', 'download_url', 'thumbnail_url'];
+
+        foreach ($urlFields as $field) {
+            $value = $payload[$field] ?? null;
+
+            if (! is_string($value) || trim($value) === '') {
+                continue;
+            }
+
+            $trimmed = trim($value);
+
+            // Allow relative storage paths when FileUpload mode is active.
+            if (in_array($field, ['logo', 'thumbnail_url'], true) && (bool) config('schema-org.media.use_file_upload', false) && ! str_contains($trimmed, '://')) {
+                continue;
+            }
+
+            if (filter_var($trimmed, FILTER_VALIDATE_URL) === false || preg_match('#^https?://#i', $trimmed) !== 1) {
+                $errors[] = new ValidationIssue(
+                    severity: 'error',
+                    field: $field,
+                    message: "Field '{$field}' must be a valid http:// or https:// URL.",
+                    schemaType: $schemaType,
+                );
+            }
+        }
+
+        $currency = $payload['currency'] ?? null;
+
+        if (is_string($currency) && trim($currency) !== '' && preg_match('/^[A-Z]{3}$/', trim($currency)) !== 1) {
+            $errors[] = new ValidationIssue(
+                severity: 'error',
+                field: 'currency',
+                message: "Field 'currency' must be a 3-letter uppercase ISO-4217 code (e.g. IDR, USD).",
+                schemaType: $schemaType,
+            );
+        }
+
+        foreach (['date_published', 'date_modified', 'start_date', 'end_date', 'upload_date'] as $dateField) {
+            $dateValue = $payload[$dateField] ?? null;
+
+            if (! is_string($dateValue) || trim($dateValue) === '') {
+                continue;
+            }
+
+            if (preg_match('/^\d{4}-\d{2}-\d{2}/', trim($dateValue)) !== 1) {
+                $warnings[] = new ValidationIssue(
+                    severity: 'warning',
+                    field: $dateField,
+                    message: "Field '{$dateField}' should follow ISO-8601 format (e.g. 2026-12-24).",
+                    schemaType: $schemaType,
+                );
+            }
+        }
+
+        foreach (['duration', 'total_time'] as $durationField) {
+            $durationValue = $payload[$durationField] ?? null;
+
+            if (! is_string($durationValue) || trim($durationValue) === '') {
+                continue;
+            }
+
+            if (preg_match('/^-?P/i', trim($durationValue)) !== 1) {
+                $warnings[] = new ValidationIssue(
+                    severity: 'warning',
+                    field: $durationField,
+                    message: "Field '{$durationField}' should follow ISO-8601 duration format (e.g. PT15M).",
+                    schemaType: $schemaType,
+                );
+            }
+        }
     }
 
     public function validateModel(Model $model): ValidationResult

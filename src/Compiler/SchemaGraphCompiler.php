@@ -47,6 +47,8 @@ class SchemaGraphCompiler
         // 1. Global markups (Organization, WebSite, etc.)
         $globalMarkups = SchemaMarkup::query()
             ->global()
+            ->forTenant()
+            ->forLocale()
             ->active()
             ->ordered()
             ->get();
@@ -64,6 +66,8 @@ class SchemaGraphCompiler
         // 2. Static route markups
         $routeMarkups = SchemaMarkup::query()
             ->forRoute()
+            ->forTenant()
+            ->forLocale()
             ->active()
             ->ordered()
             ->get();
@@ -99,6 +103,8 @@ class SchemaGraphCompiler
             // 4. Model DB overrides & additions
             $modelMarkups = SchemaMarkup::query()
                 ->forModel($model)
+                ->forTenant()
+                ->forLocale()
                 ->active()
                 ->ordered()
                 ->get();
@@ -131,6 +137,7 @@ class SchemaGraphCompiler
 
         // 6. Link entities via consistent @id references
         $this->linkGraphEntities($graph);
+        $this->applyAutoInLanguage($graph);
 
         return $graph;
     }
@@ -155,6 +162,8 @@ class SchemaGraphCompiler
 
         $globalMarkups = SchemaMarkup::query()
             ->global()
+            ->forTenant()
+            ->forLocale()
             ->active()
             ->ordered()
             ->get();
@@ -171,6 +180,8 @@ class SchemaGraphCompiler
 
         $routeMarkups = SchemaMarkup::query()
             ->forRoute()
+            ->forTenant()
+            ->forLocale()
             ->active()
             ->ordered()
             ->get();
@@ -236,6 +247,7 @@ class SchemaGraphCompiler
         }
 
         $this->linkGraphEntities($graph);
+        $this->applyAutoInLanguage($graph);
 
         /** @var array<string, mixed> $array */
         $array = $graph->toArray();
@@ -537,12 +549,21 @@ class SchemaGraphCompiler
             ? $this->getCacheVersion($this->getModelVersionKey($model->getMorphClass(), (string) $model->getKey()))
             : 0;
 
+        $tenantKey = (bool) config('schema-org.tenancy.enabled', false)
+            ? SchemaMarkup::resolveCurrentTenantId()
+            : null;
+        $localeKey = (bool) config('schema-org.localization.enabled', false)
+            ? app()->getLocale()
+            : null;
+
         $hashPayload = json_encode([
             $model?->getMorphClass(),
             $model?->getKey(),
             $currentUrl,
             $routeName,
             $breadcrumbs,
+            $tenantKey,
+            $localeKey,
         ], JSON_THROW_ON_ERROR);
 
         return sprintf(
@@ -552,6 +573,37 @@ class SchemaGraphCompiler
             $modelVersion,
             hash('sha256', $hashPayload),
         );
+    }
+
+    protected function applyAutoInLanguage(Graph $graph): void
+    {
+        if (
+            ! (bool) config('schema-org.localization.enabled', false)
+            || ! (bool) config('schema-org.localization.auto_in_language', true)
+        ) {
+            return;
+        }
+
+        $locale = app()->getLocale();
+        $languageEligible = ['Article', 'BlogPosting', 'NewsArticle', 'WebSite', 'Course', 'FAQPage'];
+
+        foreach ($graph->getNodes() as $typeNodes) {
+            foreach ($typeNodes as $node) {
+                if (! $node instanceof BaseType) {
+                    continue;
+                }
+
+                if (! in_array($node->getType(), $languageEligible, true)) {
+                    continue;
+                }
+
+                $existing = $node->getProperty('inLanguage');
+
+                if ($existing === null || $existing === '') {
+                    $node->setProperty('inLanguage', $locale);
+                }
+            }
+        }
     }
 
     protected function resolveCurrentUrl(?string $url): string

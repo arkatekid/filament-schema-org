@@ -157,7 +157,7 @@ it('imports JSON-LD from raw JSON, HTML script tags, @graph, and guards against 
       "@context": "https://schema.org",
       "@graph": [
         {"@type": "Organization", "name": "Arkatek", "url": "https://arkatek.co.id"},
-        {"@type": "Course", "name": "Laravel Mastery"}
+        {"@type": "PodcastSeries", "name": "Laravel Mastery"}
       ]
     }
     </script>
