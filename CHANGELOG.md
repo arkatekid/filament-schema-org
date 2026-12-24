@@ -2,6 +2,16 @@
 
 All notable changes to `filament-schema-org` will be documented in this file.
 
+## v1.2.0 - Guided Forms & Smart Resource UX - 2026-12-24
+
+- Added Guided Preset Picker (`SchemaRegistry::richOptions()`) with plain-language descriptions and "Best for" badges in `SchemaOrgBuilder` and `SchemaMarkupResource`
+- Grouped multi-field presets (`Organization`, `WebSite`, `Article`, `Product`, `Service`, `LocalBusiness`) into 2-column grids with collapsed `Advanced Options` sections and recursive live-on-blur reactivity
+- Added opt-in `FileUpload` media support via `FilamentSchemaOrgPlugin::useFileUpload()` and `config('schema-org.media.*')` with automatic storage URL hydration
+- Upgraded `SchemaMarkupResource` table with smart Target/Model link column, tab count badges, Scope/Type/Active filters, inline `ToggleColumn`, `Duplicate` action, and `Preview JSON-LD` SlideOver
+- Added mobile-friendly diagnostic modal on `SchemaHealthColumn`, Heroicons + health percentage + clickable resource links on `SchemaAuditWidget`, and One-Click Site Identity Setup Wizard (`Organization` + `WebSite`)
+
+**Full Changelog**: https://github.com/arkatekid/filament-schema-org/compare/v1.1.0...v1.2.0
+
 ## v1.3.0 - Visual JSON-LD Studio & SERP Simulator - 2026-12-24
 
 - Added Full-Page Merged `@graph` Live Preview (`SchemaGraphCompiler::compileWithLiveOverrides()`) inside `SchemaOrgBuilder`
