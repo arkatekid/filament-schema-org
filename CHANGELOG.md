@@ -2,6 +2,14 @@
 
 All notable changes to `filament-schema-org` will be documented in this file.
 
+## v1.4.0 - Enterprise Readiness & 15 Presets - 2026-12-24
+
+- Added opt-in enterprise support for UUID/ULID/string morph keys (`morph_key_type`), Filament Multi-Tenancy (`tenancy.enabled` + `tenant_id` scoping & cache isolation), and Multi-Language/Locale-Scoped schemas (`localization.enabled` + `locale` fallback & auto `inLanguage`) via a publishable upgrade migration (`add_enterprise_columns_to_schema_markups_table`) with zero breaking changes
+- Added 6 new built-in Schema.org presets (`Course`, `Event`, `HowTo`, `SoftwareApplication`, `Review`, and `VideoObject`), expanding the registry to 15 built-in presets with 2-column grids, collapsed `Advanced Options`, plain-language `helperText`/`placeholder`, and 100% EN & ID translation parity
+- Upgraded `RichResultsValidator` v2 with deep format validation (HTTP/HTTPS URLs, ISO-4217 currencies, ISO-8601 dates & durations) and `validateGraph()` broken `@id` reference detection
+
+**Full Changelog**: https://github.com/arkatekid/filament-schema-org/compare/v1.3.0...v1.4.0
+
 ## v1.4.0 - 2026-12-24
 
 - Added opt-in enterprise support for UUID/ULID/string morph keys (`morph_key_type`), Filament Multi-Tenancy (`tenancy.enabled` + `tenant_id` scoping & cache isolation), and Multi-Language/Locale-Scoped schemas (`localization.enabled` + `locale` fallback & auto `inLanguage`) via a publishable upgrade migration (`add_enterprise_columns_to_schema_markups_table`) with zero breaking changes
