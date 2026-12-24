@@ -25,6 +25,8 @@ return [
         'ready' => 'Siap untuk Google Rich Results. Seluruh field wajib dan rekomendasi sudah terisi.',
         'error_tag' => '[Error]',
         'warning_tag' => '[Peringatan]',
+        'completeness' => 'Kelengkapan (:percent%)',
+        'click_to_focus' => 'Klik untuk langsung menuju field ini',
     ],
 
     'preview' => [
@@ -32,6 +34,26 @@ return [
         'copy' => 'Salin JSON-LD',
         'copied' => 'Tersalin!',
         'google_test' => 'Uji Google Rich Results',
+    ],
+
+    'studio' => [
+        'tab_entity' => 'JSON-LD Entitas',
+        'tab_full_graph' => '@graph Halaman Penuh',
+        'tab_serp' => 'Simulasi Google SERP',
+        'tab_inspector' => 'Inspektor @id',
+        'broken_refs_title' => 'Referensi @id tidak ditemukan',
+        'fill_from_model' => 'Isi dari Model',
+        'load_template' => 'Muat Template',
+        'import_action' => 'Impor JSON-LD',
+        'import_heading' => 'Impor JSON-LD yang Ada',
+        'import_description' => 'Tempel JSON mentah, tag HTML <script type="application/ld+json">, atau ambil dari URL halaman publik.',
+        'import_mode' => 'Sumber Impor',
+        'import_mode_paste' => 'Tempel JSON / HTML',
+        'import_mode_url' => 'Ambil dari URL',
+        'import_payload' => 'Potongan JSON-LD / HTML',
+        'import_url' => 'URL Halaman Publik',
+        'import_success' => ':count entitas schema berhasil diimpor.',
+        'import_empty' => 'Tidak ditemukan data terstruktur JSON-LD yang valid.',
     ],
 
     'tabs' => [

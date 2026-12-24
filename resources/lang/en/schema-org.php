@@ -25,6 +25,8 @@ return [
         'ready' => 'Ready for Google Rich Results. All required and recommended fields are filled.',
         'error_tag' => '[Error]',
         'warning_tag' => '[Warning]',
+        'completeness' => 'Completeness (:percent%)',
+        'click_to_focus' => 'Click to jump to this field',
     ],
 
     'preview' => [
@@ -32,6 +34,26 @@ return [
         'copy' => 'Copy JSON-LD',
         'copied' => 'Copied!',
         'google_test' => 'Google Rich Results Test',
+    ],
+
+    'studio' => [
+        'tab_entity' => 'Entity JSON-LD',
+        'tab_full_graph' => 'Full Page @graph',
+        'tab_serp' => 'Google SERP Preview',
+        'tab_inspector' => '@id Inspector',
+        'broken_refs_title' => 'Unresolved @id references',
+        'fill_from_model' => 'Fill from Model',
+        'load_template' => 'Load Template',
+        'import_action' => 'Import JSON-LD',
+        'import_heading' => 'Import Existing JSON-LD',
+        'import_description' => 'Paste raw JSON, an HTML <script type="application/ld+json"> tag, or fetch a public page URL.',
+        'import_mode' => 'Import Source',
+        'import_mode_paste' => 'Paste JSON / HTML',
+        'import_mode_url' => 'Fetch from URL',
+        'import_payload' => 'JSON-LD / HTML Snippet',
+        'import_url' => 'Public Page URL',
+        'import_success' => ':count schema entity(ies) imported.',
+        'import_empty' => 'No valid JSON-LD structured data found.',
     ],
 
     'tabs' => [

@@ -136,6 +136,114 @@ class SchemaGraphCompiler
     }
 
     /**
+     * Compile a full-page merged @graph using unsaved live repeater overrides without caching.
+     *
+     * @param  array<int, array<string, mixed>>  $liveEntities
+     * @return array<string, mixed>
+     */
+    public function compileWithLiveOverrides(
+        ?Model $model = null,
+        array $liveEntities = [],
+        ?string $url = null,
+        ?string $routeName = null,
+    ): array {
+        $currentUrl = $this->resolveCurrentUrl($url);
+        $baseUrl = $this->resolveBaseUrl($currentUrl);
+        $path = $this->resolvePath($currentUrl);
+
+        $graph = new Graph;
+
+        $globalMarkups = SchemaMarkup::query()
+            ->global()
+            ->active()
+            ->ordered()
+            ->get();
+
+        foreach ($globalMarkups as $markup) {
+            $this->addOrMergeNode(
+                $graph,
+                $this->hydrator->hydrate($markup),
+                $baseUrl,
+                $currentUrl,
+                'markup-' . $markup->id,
+            );
+        }
+
+        $routeMarkups = SchemaMarkup::query()
+            ->forRoute()
+            ->active()
+            ->ordered()
+            ->get();
+
+        foreach ($routeMarkups as $markup) {
+            if (! $markup->matchesRoute($path, $routeName)) {
+                continue;
+            }
+
+            $this->addOrMergeNode(
+                $graph,
+                $this->hydrator->hydrate($markup),
+                $baseUrl,
+                $currentUrl,
+                'markup-' . $markup->id,
+            );
+        }
+
+        if ($model !== null) {
+            foreach ($this->resolveModelDefaultSchemas($model) as $index => $schema) {
+                $this->addOrMergeNode(
+                    $graph,
+                    $schema,
+                    $baseUrl,
+                    $currentUrl,
+                    'model-default-' . $index,
+                );
+            }
+        }
+
+        foreach ($liveEntities as $index => $entity) {
+            $schemaType = $entity['schema_type'] ?? null;
+            $isActive = (bool) ($entity['is_active'] ?? true);
+
+            if (! $isActive || ! is_string($schemaType) || trim($schemaType) === '') {
+                continue;
+            }
+
+            /** @var array<string, mixed> $payload */
+            $payload = is_array($entity['payload'] ?? null) ? $entity['payload'] : [];
+
+            $this->addOrMergeNode(
+                $graph,
+                $this->hydrator->hydrateFromArray($schemaType, $payload),
+                $baseUrl,
+                $currentUrl,
+                'live-' . $index,
+            );
+        }
+
+        if (! $this->graphHasType($graph, BreadcrumbList::class)) {
+            $breadcrumbSchema = $this->buildBreadcrumbList(null, $baseUrl, $path);
+
+            if ($breadcrumbSchema !== null) {
+                $this->addOrMergeNode(
+                    $graph,
+                    $breadcrumbSchema,
+                    $baseUrl,
+                    $currentUrl,
+                    'breadcrumb',
+                );
+            }
+        }
+
+        $this->linkGraphEntities($graph);
+
+        /** @var array<string, mixed> $array */
+        $array = $graph->toArray();
+
+        return $array;
+    }
+
+    /**
      * Compile the graph to an array representation, using Laravel Cache when enabled.
      *
      * @param  array<int, array{name: string, url?: string|null}>|null  $breadcrumbs

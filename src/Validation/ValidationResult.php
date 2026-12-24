@@ -17,6 +17,7 @@ readonly class ValidationResult
         public array $errors = [],
         public array $warnings = [],
         public ?string $schemaType = null,
+        public int $completeness = 100,
     ) {}
 
     public function isValid(): bool
@@ -78,6 +79,7 @@ readonly class ValidationResult
      *     status: string,
      *     summary: string,
      *     schema_type: string|null,
+     *     completeness: int,
      *     errors: list<array{severity: string, field: string, message: string, schema_type: string|null}>,
      *     warnings: list<array{severity: string, field: string, message: string, schema_type: string|null}>
      * }
@@ -88,6 +90,7 @@ readonly class ValidationResult
             'status' => $this->status->value,
             'summary' => $this->summaryLabel(),
             'schema_type' => $this->schemaType,
+            'completeness' => $this->completeness,
             'errors' => array_map(fn (ValidationIssue $issue): array => $issue->toArray(), $this->errors),
             'warnings' => array_map(fn (ValidationIssue $issue): array => $issue->toArray(), $this->warnings),
         ];

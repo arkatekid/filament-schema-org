@@ -262,3 +262,288 @@
     background-color: rgba(245, 158, 11, 0.14);
     color: #fbbf24;
 }
+
+.fso-validator__progress-wrap {
+    margin-top: 0.625rem;
+}
+
+.fso-validator__progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: #6b7280;
+    margin-bottom: 0.25rem;
+}
+
+.dark .fso-validator__progress-meta {
+    color: #9ca3af;
+}
+
+.fso-validator__progress-track {
+    height: 0.375rem;
+    border-radius: 9999px;
+    background-color: #e5e7eb;
+    overflow: hidden;
+}
+
+.dark .fso-validator__progress-track {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.fso-validator__progress-bar {
+    height: 100%;
+    border-radius: 9999px;
+    transition: width 220ms ease;
+}
+
+.fso-validator__progress-bar--valid {
+    background-color: #10b981;
+}
+
+.fso-validator__progress-bar--warning {
+    background-color: #f59e0b;
+}
+
+.fso-validator__progress-bar--error {
+    background-color: #f43f5e;
+}
+
+.fso-validator__progress-bar--missing {
+    background-color: #9ca3af;
+}
+
+.fso-validator__item--clickable {
+    cursor: pointer;
+    border-radius: 0.25rem;
+    padding: 0.125rem 0.25rem;
+    margin: 0 -0.25rem;
+    transition: background-color 120ms ease;
+}
+
+.fso-validator__item--clickable:hover {
+    background-color: rgba(0, 0, 0, 0.04);
+    text-decoration: underline;
+}
+
+.dark .fso-validator__item--clickable:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.fso-studio-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.fso-studio-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border-radius: 0.375rem;
+    border: 1px solid transparent;
+    background: transparent;
+    padding: 0.25rem 0.625rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #9ca3af;
+    cursor: pointer;
+    transition: all 140ms ease;
+}
+
+.fso-studio-tab:hover {
+    color: #f9fafb;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.fso-studio-tab--active {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.16);
+}
+
+.fso-serp {
+    padding: 1rem;
+    background-color: #ffffff;
+    color: #202124;
+}
+
+.dark .fso-serp {
+    background-color: #18181b;
+    color: #e4e4e7;
+}
+
+.fso-serp__card {
+    max-width: 40rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.fso-serp__url {
+    font-size: 0.75rem;
+    color: #4d5156;
+}
+
+.dark .fso-serp__url {
+    color: #a1a1aa;
+}
+
+.fso-serp__title {
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: #1a0dab;
+}
+
+.dark .fso-serp__title {
+    color: #8ab4f8;
+}
+
+.fso-serp__desc {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: #4d5156;
+}
+
+.dark .fso-serp__desc {
+    color: #d4d4d8;
+}
+
+.fso-serp__meta {
+    margin-top: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #188038;
+}
+
+.dark .fso-serp__meta {
+    color: #4ade80;
+}
+
+.fso-serp__faqs {
+    margin-top: 0.5rem;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+
+.dark .fso-serp__faqs {
+    border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+.fso-serp__faq-q {
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.fso-serp__faq-a {
+    font-size: 0.75rem;
+    color: #4d5156;
+}
+
+.dark .fso-serp__faq-a {
+    color: #a1a1aa;
+}
+
+.fso-graph {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.fso-graph__badge-error {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.125rem;
+    height: 1.125rem;
+    padding: 0 0.25rem;
+    border-radius: 9999px;
+    background-color: #e11d48;
+    color: #ffffff;
+    font-size: 0.625rem;
+    font-weight: 700;
+}
+
+.fso-graph__alert {
+    border-radius: 0.5rem;
+    border: 1px solid rgba(244, 63, 94, 0.4);
+    background-color: rgba(244, 63, 94, 0.12);
+    color: #fda4af;
+    padding: 0.625rem 0.75rem;
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+.fso-graph__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 0.625rem;
+}
+
+.fso-graph__node {
+    border-radius: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background-color: rgba(255, 255, 255, 0.04);
+    padding: 0.625rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.fso-graph__node-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.fso-graph__type {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: #fbbf24;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.fso-graph__incoming {
+    font-size: 0.6875rem;
+    color: #9ca3af;
+}
+
+.fso-graph__label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #f9fafb;
+}
+
+.fso-graph__id {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.6875rem;
+    color: #6ee7b7;
+    word-break: break-all;
+}
+
+.fso-graph__links {
+    margin-top: 0.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 0.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+}
+
+.fso-graph__edge {
+    font-size: 0.6875rem;
+    color: #d1d5db;
+    word-break: break-all;
+}
+
+.fso-graph__edge--broken {
+    color: #fb7185;
+}

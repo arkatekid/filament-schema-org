@@ -135,12 +135,25 @@ class RichResultsValidator
         }
 
         $status = $this->resolveStatus($errors, $warnings);
+        $totalChecks = 0;
+
+        if ($presetClass !== null) {
+            $totalChecks = count($presetClass::requiredFields()) + count($presetClass::recommendedFields());
+        }
+
+        if ($totalChecks > 0) {
+            $missingCount = count($errors) + count($warnings);
+            $completeness = (int) max(0, min(100, round((($totalChecks - $missingCount) / $totalChecks) * 100)));
+        } else {
+            $completeness = $errors === [] ? 100 : 0;
+        }
 
         return new ValidationResult(
             status: $status,
             errors: $errors,
             warnings: $warnings,
             schemaType: $schemaType,
+            completeness: $completeness,
         );
     }
 

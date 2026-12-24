@@ -60,7 +60,7 @@ it('renders Indonesian translations and native dark-mode classes in Blade views'
     ])->render();
 
     expect($previewHtml)
-        ->toContain('Pratinjau Langsung JSON-LD @graph')
+        ->toContain('JSON-LD Entitas')
         ->toContain('Salin JSON-LD')
         ->toContain('Uji Google Rich Results')
         ->toContain('dark:border-white/10');
