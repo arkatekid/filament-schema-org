@@ -16,6 +16,8 @@ return [
         'new_schema' => 'Schema Baru',
         'schema_type' => 'Tipe Schema',
         'active' => 'Aktif',
+        'advanced_section' => 'Pengaturan Lanjutan',
+        'advanced_description' => 'Detail opsional untuk mesin pencari. Anda boleh membiarkannya tertutup untuk pengaturan cepat.',
     ],
 
     'validator' => [
@@ -45,6 +47,7 @@ return [
         'missing' => 'Kosong',
         'tooltip_valid' => 'Siap untuk Google Rich Results',
         'tooltip_missing' => 'Belum ada data terstruktur',
+        'modal_heading' => 'Diagnostik Kesehatan Schema',
     ],
 
     'scopes' => [
@@ -62,6 +65,28 @@ return [
         'warnings_desc' => 'Field rekomendasi kosong',
         'errors' => 'Error',
         'errors_desc' => 'Field wajib kosong',
+        'health_rate' => ':rate% sehat',
+    ],
+
+    'resource' => [
+        'target_label' => 'Target',
+        'target_global' => 'Seluruh Situs (Global)',
+        'preview_action' => 'Pratinjau JSON-LD',
+        'preview_heading' => 'Pratinjau JSON-LD @graph',
+        'duplicate_action' => 'Duplikat',
+        'duplicate_success' => 'Schema markup berhasil diduplikasi.',
+        'filter_scope' => 'Scope',
+        'filter_type' => 'Tipe Schema',
+        'filter_active' => 'Status Aktif',
+    ],
+
+    'wizard' => [
+        'action_label' => 'Setup Identitas Situs',
+        'modal_heading' => 'Setup Cepat Identitas Situs',
+        'modal_description' => 'Buat schema Global Organization dan WebSite sekaligus dalam satu klik agar Google langsung mengenali brand Anda.',
+        'submit_label' => 'Buat Identitas Situs',
+        'success_title' => 'Identitas Situs selesai dikonfigurasi',
+        'success_body' => 'Schema Global Organization dan WebSite kini sudah aktif.',
     ],
 
     'presets' => [

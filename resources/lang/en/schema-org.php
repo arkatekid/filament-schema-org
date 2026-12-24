@@ -16,6 +16,8 @@ return [
         'new_schema' => 'New Schema',
         'schema_type' => 'Schema Type',
         'active' => 'Active',
+        'advanced_section' => 'Advanced Options',
+        'advanced_description' => 'Optional details for search engines. You can leave these collapsed for a quick setup.',
     ],
 
     'validator' => [
@@ -45,6 +47,7 @@ return [
         'missing' => 'Missing',
         'tooltip_valid' => 'Ready for Google Rich Results',
         'tooltip_missing' => 'No structured data configured',
+        'modal_heading' => 'Schema Health Diagnostics',
     ],
 
     'scopes' => [
@@ -62,6 +65,28 @@ return [
         'warnings_desc' => 'Missing recommended fields',
         'errors' => 'Errors',
         'errors_desc' => 'Missing required fields',
+        'health_rate' => ':rate% healthy',
+    ],
+
+    'resource' => [
+        'target_label' => 'Target',
+        'target_global' => 'Sitewide (Global)',
+        'preview_action' => 'Preview JSON-LD',
+        'preview_heading' => 'JSON-LD @graph Preview',
+        'duplicate_action' => 'Duplicate',
+        'duplicate_success' => 'Schema markup duplicated successfully.',
+        'filter_scope' => 'Scope',
+        'filter_type' => 'Schema Type',
+        'filter_active' => 'Active Status',
+    ],
+
+    'wizard' => [
+        'action_label' => 'Setup Site Identity',
+        'modal_heading' => 'Quick Site Identity Setup',
+        'modal_description' => 'Create both Global Organization and WebSite schemas in one click so Google immediately recognizes your brand.',
+        'submit_label' => 'Create Site Identity',
+        'success_title' => 'Site Identity configured',
+        'success_body' => 'Global Organization and WebSite schemas are now active.',
     ],
 
     'presets' => [

@@ -116,6 +116,36 @@ class SchemaRegistry
     }
 
     /**
+     * Rich HTML options for the guided Filament Select picker (used with ->allowHtml()).
+     *
+     * @return array<string, string>
+     */
+    public function richOptions(?SchemaScope $scope = null): array
+    {
+        $presets = $scope !== null ? $this->forScope($scope) : $this->presets;
+        $options = [];
+
+        foreach ($presets as $type => $presetClass) {
+            $label = e($presetClass::label());
+            $description = e($presetClass::description());
+            $recommended = trim($presetClass::recommendedFor());
+
+            $html = '<div class="fso-preset-option">'
+                . '<div class="fso-preset-option__title">' . $label . '</div>'
+                . '<div class="fso-preset-option__desc">' . $description . '</div>';
+
+            if ($recommended !== '') {
+                $html .= '<div class="fso-preset-option__hint">' . e($recommended) . '</div>';
+            }
+
+            $html .= '</div>';
+            $options[$type] = $html;
+        }
+
+        return $options;
+    }
+
+    /**
      * @return array<int, Component>
      */
     public function formSchemaFor(string $type): array

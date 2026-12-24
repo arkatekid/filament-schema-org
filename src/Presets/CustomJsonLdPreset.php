@@ -26,6 +26,16 @@ class CustomJsonLdPreset extends AbstractSchemaPreset
         return 'Raw JSON-LD editor with JSON syntax validation for advanced schemas.';
     }
 
+    public static function icon(): string
+    {
+        return 'heroicon-o-code-bracket-square';
+    }
+
+    public static function recommendedFor(): string
+    {
+        return 'Best for: Developers needing custom Schema.org types';
+    }
+
     public static function requiredFields(): array
     {
         return ['json'];

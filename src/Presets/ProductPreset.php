@@ -6,9 +6,10 @@ namespace Arkatek\FilamentSchemaOrg\Presets;
 
 use Arkatek\FilamentSchemaOrg\Enums\SchemaScope;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Grid;
+use Filament\Schemas\Components\Section;
 use Spatie\SchemaOrg\Schema;
 use Spatie\SchemaOrg\Type;
 
@@ -27,6 +28,16 @@ class ProductPreset extends AbstractSchemaPreset
     public static function description(): string
     {
         return 'Product details with SKU, brand, price, currency, and availability.';
+    }
+
+    public static function icon(): string
+    {
+        return 'heroicon-o-shopping-bag';
+    }
+
+    public static function recommendedFor(): string
+    {
+        return 'Best for: E-commerce items, packages, and pricing pages';
     }
 
     public static function supportedScopes(): array
@@ -58,57 +69,71 @@ class ProductPreset extends AbstractSchemaPreset
     public static function formSchema(): array
     {
         return [
-            TextInput::make('name')
-                ->label(__('filament-schema-org::schema-org.presets.product.name.label'))
-                ->placeholder(__('filament-schema-org::schema-org.presets.product.name.placeholder'))
-                ->helperText(__('filament-schema-org::schema-org.presets.product.name.helper'))
-                ->required()
-                ->maxLength(255),
-            Textarea::make('description')
-                ->label(__('filament-schema-org::schema-org.presets.product.description.label'))
-                ->placeholder(__('filament-schema-org::schema-org.presets.product.description.placeholder'))
-                ->helperText(__('filament-schema-org::schema-org.presets.product.description.helper'))
-                ->rows(3),
-            TagsInput::make('image')
-                ->label(__('filament-schema-org::schema-org.presets.product.image.label'))
-                ->placeholder(__('filament-schema-org::schema-org.presets.product.image.placeholder'))
-                ->helperText(__('filament-schema-org::schema-org.presets.product.image.helper'))
-                ->splitKeys(['Tab', ',']),
-            TextInput::make('sku')
-                ->label(__('filament-schema-org::schema-org.presets.product.sku.label'))
-                ->placeholder(__('filament-schema-org::schema-org.presets.product.sku.placeholder'))
-                ->helperText(__('filament-schema-org::schema-org.presets.product.sku.helper')),
-            TextInput::make('brand')
-                ->label(__('filament-schema-org::schema-org.presets.product.brand.label'))
-                ->placeholder(__('filament-schema-org::schema-org.presets.product.brand.placeholder'))
-                ->helperText(__('filament-schema-org::schema-org.presets.product.brand.helper')),
-            TextInput::make('price')
-                ->label(__('filament-schema-org::schema-org.presets.product.price.label'))
-                ->placeholder(__('filament-schema-org::schema-org.presets.product.price.placeholder'))
-                ->helperText(__('filament-schema-org::schema-org.presets.product.price.helper'))
-                ->numeric()
-                ->required(),
-            TextInput::make('currency')
-                ->label(__('filament-schema-org::schema-org.presets.product.currency.label'))
-                ->placeholder(__('filament-schema-org::schema-org.presets.product.currency.placeholder'))
-                ->helperText(__('filament-schema-org::schema-org.presets.product.currency.helper'))
-                ->default('IDR')
-                ->maxLength(3)
-                ->required(),
-            Select::make('availability')
-                ->label(__('filament-schema-org::schema-org.presets.product.availability.label'))
-                ->helperText(__('filament-schema-org::schema-org.presets.product.availability.helper'))
-                ->options([
-                    'https://schema.org/InStock' => 'In Stock',
-                    'https://schema.org/OutOfStock' => 'Out of Stock',
-                    'https://schema.org/PreOrder' => 'Pre-Order',
-                ])
-                ->default('https://schema.org/InStock'),
-            TextInput::make('offer_url')
-                ->label(__('filament-schema-org::schema-org.presets.product.offer_url.label'))
-                ->placeholder(__('filament-schema-org::schema-org.presets.product.offer_url.placeholder'))
-                ->helperText(__('filament-schema-org::schema-org.presets.product.offer_url.helper'))
-                ->url(),
+            Grid::make(2)->schema([
+                TextInput::make('name')
+                    ->label(__('filament-schema-org::schema-org.presets.product.name.label'))
+                    ->placeholder(__('filament-schema-org::schema-org.presets.product.name.placeholder'))
+                    ->helperText(__('filament-schema-org::schema-org.presets.product.name.helper'))
+                    ->required()
+                    ->maxLength(255)
+                    ->columnSpanFull(),
+                Textarea::make('description')
+                    ->label(__('filament-schema-org::schema-org.presets.product.description.label'))
+                    ->placeholder(__('filament-schema-org::schema-org.presets.product.description.placeholder'))
+                    ->helperText(__('filament-schema-org::schema-org.presets.product.description.helper'))
+                    ->rows(3)
+                    ->columnSpanFull(),
+                TextInput::make('price')
+                    ->label(__('filament-schema-org::schema-org.presets.product.price.label'))
+                    ->placeholder(__('filament-schema-org::schema-org.presets.product.price.placeholder'))
+                    ->helperText(__('filament-schema-org::schema-org.presets.product.price.helper'))
+                    ->numeric()
+                    ->required(),
+                TextInput::make('currency')
+                    ->label(__('filament-schema-org::schema-org.presets.product.currency.label'))
+                    ->placeholder(__('filament-schema-org::schema-org.presets.product.currency.placeholder'))
+                    ->helperText(__('filament-schema-org::schema-org.presets.product.currency.helper'))
+                    ->default('IDR')
+                    ->maxLength(3)
+                    ->required(),
+                Select::make('availability')
+                    ->label(__('filament-schema-org::schema-org.presets.product.availability.label'))
+                    ->helperText(__('filament-schema-org::schema-org.presets.product.availability.helper'))
+                    ->options([
+                        'https://schema.org/InStock' => 'In Stock',
+                        'https://schema.org/OutOfStock' => 'Out of Stock',
+                        'https://schema.org/PreOrder' => 'Pre-Order',
+                    ])
+                    ->default('https://schema.org/InStock'),
+                self::makeImageInput(
+                    'image',
+                    __('filament-schema-org::schema-org.presets.product.image.label'),
+                    __('filament-schema-org::schema-org.presets.product.image.placeholder'),
+                    __('filament-schema-org::schema-org.presets.product.image.helper'),
+                    multiple: true,
+                ),
+            ]),
+            Section::make(__('filament-schema-org::schema-org.builder.advanced_section'))
+                ->description(__('filament-schema-org::schema-org.builder.advanced_description'))
+                ->collapsed()
+                ->compact()
+                ->columns(2)
+                ->schema([
+                    TextInput::make('sku')
+                        ->label(__('filament-schema-org::schema-org.presets.product.sku.label'))
+                        ->placeholder(__('filament-schema-org::schema-org.presets.product.sku.placeholder'))
+                        ->helperText(__('filament-schema-org::schema-org.presets.product.sku.helper')),
+                    TextInput::make('brand')
+                        ->label(__('filament-schema-org::schema-org.presets.product.brand.label'))
+                        ->placeholder(__('filament-schema-org::schema-org.presets.product.brand.placeholder'))
+                        ->helperText(__('filament-schema-org::schema-org.presets.product.brand.helper')),
+                    TextInput::make('offer_url')
+                        ->label(__('filament-schema-org::schema-org.presets.product.offer_url.label'))
+                        ->placeholder(__('filament-schema-org::schema-org.presets.product.offer_url.placeholder'))
+                        ->helperText(__('filament-schema-org::schema-org.presets.product.offer_url.helper'))
+                        ->url()
+                        ->columnSpanFull(),
+                ]),
         ];
     }
 
@@ -128,7 +153,10 @@ class ProductPreset extends AbstractSchemaPreset
             $product->description($description);
         }
 
-        $images = self::stringListValue($payload, 'image');
+        $images = array_map(
+            static fn (string $img): string => self::mediaUrl($img),
+            self::stringListValue($payload, 'image'),
+        );
 
         if ($images !== []) {
             $product->setProperty('image', count($images) === 1 ? $images[0] : $images);

@@ -129,8 +129,9 @@ class SchemaOrgBuilder extends Section
             )
             ->schema([
                 Select::make('schema_type')
-                    ->label('Schema Type')
-                    ->options(fn (): array => app(SchemaRegistry::class)->options($this->schemaScope))
+                    ->label(__('filament-schema-org::schema-org.builder.schema_type'))
+                    ->options(fn (): array => app(SchemaRegistry::class)->richOptions($this->schemaScope))
+                    ->allowHtml()
                     ->searchable()
                     ->required()
                     ->live()
@@ -187,14 +188,32 @@ class SchemaOrgBuilder extends Section
         }
 
         $fields = app(SchemaRegistry::class)->formSchemaFor($schemaType);
-
-        foreach ($fields as $field) {
-            if ($field instanceof Field) {
-                $field->live(onBlur: true);
-            }
-        }
+        static::makeFieldsLive($fields);
 
         return $fields;
+    }
+
+    /**
+     * Recursively mark nested form fields live on blur so Grid/Section presets stay reactive.
+     *
+     * @param  array<int, Component>  $components
+     */
+    protected static function makeFieldsLive(array $components): void
+    {
+        foreach ($components as $component) {
+            if ($component instanceof Field) {
+                $component->live(onBlur: true);
+
+                continue;
+            }
+
+            $children = $component->getDefaultChildComponents();
+
+            if ($children !== []) {
+                /** @var array<int, Component> $children */
+                static::makeFieldsLive($children);
+            }
+        }
     }
 
     public static function validateLivePayload(mixed $schemaType, mixed $payload): ?ValidationResult

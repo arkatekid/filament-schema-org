@@ -8,6 +8,8 @@ use Arkatek\FilamentSchemaOrg\Enums\SchemaScope;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Grid;
+use Filament\Schemas\Components\Section;
 use Spatie\SchemaOrg\Schema;
 use Spatie\SchemaOrg\Type;
 
@@ -26,6 +28,16 @@ class ServicePreset extends AbstractSchemaPreset
     public static function description(): string
     {
         return 'Service offering with type, provider, area served, and optional pricing.';
+    }
+
+    public static function icon(): string
+    {
+        return 'heroicon-o-wrench-screwdriver';
+    }
+
+    public static function recommendedFor(): string
+    {
+        return 'Best for: Agencies, consulting, and service landing pages';
     }
 
     public static function supportedScopes(): array
@@ -56,46 +68,57 @@ class ServicePreset extends AbstractSchemaPreset
     public static function formSchema(): array
     {
         return [
-            TextInput::make('name')
-                ->label(__('filament-schema-org::schema-org.presets.service.name.label'))
-                ->placeholder(__('filament-schema-org::schema-org.presets.service.name.placeholder'))
-                ->helperText(__('filament-schema-org::schema-org.presets.service.name.helper'))
-                ->required()
-                ->maxLength(255),
-            TextInput::make('service_type')
-                ->label(__('filament-schema-org::schema-org.presets.service.service_type.label'))
-                ->placeholder(__('filament-schema-org::schema-org.presets.service.service_type.placeholder'))
-                ->helperText(__('filament-schema-org::schema-org.presets.service.service_type.helper')),
-            Textarea::make('description')
-                ->label(__('filament-schema-org::schema-org.presets.service.description.label'))
-                ->placeholder(__('filament-schema-org::schema-org.presets.service.description.placeholder'))
-                ->helperText(__('filament-schema-org::schema-org.presets.service.description.helper'))
-                ->rows(3),
-            TextInput::make('provider_name')
-                ->label(__('filament-schema-org::schema-org.presets.service.provider_name.label'))
-                ->placeholder(__('filament-schema-org::schema-org.presets.service.provider_name.placeholder'))
-                ->helperText(__('filament-schema-org::schema-org.presets.service.provider_name.helper')),
-            TextInput::make('provider_url')
-                ->label(__('filament-schema-org::schema-org.presets.service.provider_url.label'))
-                ->placeholder(__('filament-schema-org::schema-org.presets.service.provider_url.placeholder'))
-                ->helperText(__('filament-schema-org::schema-org.presets.service.provider_url.helper'))
-                ->url(),
-            TagsInput::make('area_served')
-                ->label(__('filament-schema-org::schema-org.presets.service.area_served.label'))
-                ->placeholder(__('filament-schema-org::schema-org.presets.service.area_served.placeholder'))
-                ->helperText(__('filament-schema-org::schema-org.presets.service.area_served.helper'))
-                ->splitKeys(['Tab', ',']),
-            TextInput::make('price')
-                ->label(__('filament-schema-org::schema-org.presets.service.price.label'))
-                ->placeholder(__('filament-schema-org::schema-org.presets.service.price.placeholder'))
-                ->helperText(__('filament-schema-org::schema-org.presets.service.price.helper'))
-                ->numeric(),
-            TextInput::make('currency')
-                ->label(__('filament-schema-org::schema-org.presets.service.currency.label'))
-                ->placeholder(__('filament-schema-org::schema-org.presets.service.currency.placeholder'))
-                ->helperText(__('filament-schema-org::schema-org.presets.service.currency.helper'))
-                ->default('IDR')
-                ->maxLength(3),
+            Grid::make(2)->schema([
+                TextInput::make('name')
+                    ->label(__('filament-schema-org::schema-org.presets.service.name.label'))
+                    ->placeholder(__('filament-schema-org::schema-org.presets.service.name.placeholder'))
+                    ->helperText(__('filament-schema-org::schema-org.presets.service.name.helper'))
+                    ->required()
+                    ->maxLength(255),
+                TextInput::make('service_type')
+                    ->label(__('filament-schema-org::schema-org.presets.service.service_type.label'))
+                    ->placeholder(__('filament-schema-org::schema-org.presets.service.service_type.placeholder'))
+                    ->helperText(__('filament-schema-org::schema-org.presets.service.service_type.helper')),
+                Textarea::make('description')
+                    ->label(__('filament-schema-org::schema-org.presets.service.description.label'))
+                    ->placeholder(__('filament-schema-org::schema-org.presets.service.description.placeholder'))
+                    ->helperText(__('filament-schema-org::schema-org.presets.service.description.helper'))
+                    ->rows(3)
+                    ->columnSpanFull(),
+                TagsInput::make('area_served')
+                    ->label(__('filament-schema-org::schema-org.presets.service.area_served.label'))
+                    ->placeholder(__('filament-schema-org::schema-org.presets.service.area_served.placeholder'))
+                    ->helperText(__('filament-schema-org::schema-org.presets.service.area_served.helper'))
+                    ->splitKeys(['Tab', ','])
+                    ->columnSpanFull(),
+            ]),
+            Section::make(__('filament-schema-org::schema-org.builder.advanced_section'))
+                ->description(__('filament-schema-org::schema-org.builder.advanced_description'))
+                ->collapsed()
+                ->compact()
+                ->columns(2)
+                ->schema([
+                    TextInput::make('provider_name')
+                        ->label(__('filament-schema-org::schema-org.presets.service.provider_name.label'))
+                        ->placeholder(__('filament-schema-org::schema-org.presets.service.provider_name.placeholder'))
+                        ->helperText(__('filament-schema-org::schema-org.presets.service.provider_name.helper')),
+                    TextInput::make('provider_url')
+                        ->label(__('filament-schema-org::schema-org.presets.service.provider_url.label'))
+                        ->placeholder(__('filament-schema-org::schema-org.presets.service.provider_url.placeholder'))
+                        ->helperText(__('filament-schema-org::schema-org.presets.service.provider_url.helper'))
+                        ->url(),
+                    TextInput::make('price')
+                        ->label(__('filament-schema-org::schema-org.presets.service.price.label'))
+                        ->placeholder(__('filament-schema-org::schema-org.presets.service.price.placeholder'))
+                        ->helperText(__('filament-schema-org::schema-org.presets.service.price.helper'))
+                        ->numeric(),
+                    TextInput::make('currency')
+                        ->label(__('filament-schema-org::schema-org.presets.service.currency.label'))
+                        ->placeholder(__('filament-schema-org::schema-org.presets.service.currency.placeholder'))
+                        ->helperText(__('filament-schema-org::schema-org.presets.service.currency.helper'))
+                        ->default('IDR')
+                        ->maxLength(3),
+                ]),
         ];
     }
 

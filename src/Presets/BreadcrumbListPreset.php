@@ -27,6 +27,16 @@ class BreadcrumbListPreset extends AbstractSchemaPreset
         return 'Ordered navigation trail for rich breadcrumb snippets.';
     }
 
+    public static function icon(): string
+    {
+        return 'heroicon-o-chevron-right';
+    }
+
+    public static function recommendedFor(): string
+    {
+        return 'Best for: Showing navigation hierarchy in Google results';
+    }
+
     public static function supportedScopes(): array
     {
         return [

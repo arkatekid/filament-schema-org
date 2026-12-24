@@ -28,6 +28,16 @@ class FAQPagePreset extends AbstractSchemaPreset
         return 'Frequently asked questions and answers for FAQ rich results.';
     }
 
+    public static function icon(): string
+    {
+        return 'heroicon-o-question-mark-circle';
+    }
+
+    public static function recommendedFor(): string
+    {
+        return 'Best for: FAQ sections, product Q&A, and help articles';
+    }
+
     public static function supportedScopes(): array
     {
         return [

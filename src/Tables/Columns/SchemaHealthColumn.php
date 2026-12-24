@@ -9,7 +9,9 @@ use Arkatek\FilamentSchemaOrg\Models\SchemaMarkup;
 use Arkatek\FilamentSchemaOrg\Validation\RichResultsValidator;
 use Arkatek\FilamentSchemaOrg\Validation\ValidationIssue;
 use Arkatek\FilamentSchemaOrg\Validation\ValidationResult;
+use Filament\Actions\Action;
 use Filament\Tables\Columns\TextColumn;
+use Illuminate\Contracts\View\View as ViewContract;
 use Illuminate\Database\Eloquent\Model;
 
 class SchemaHealthColumn extends TextColumn
@@ -28,6 +30,15 @@ class SchemaHealthColumn extends TextColumn
         $this->state(fn (Model $record): string => static::resolveValidation($record)->summaryLabel());
         $this->color(fn (Model $record): string => static::resolveValidation($record)->status->getColor());
         $this->tooltip(fn (Model $record): ?string => static::resolveTooltip($record));
+        $this->action(
+            Action::make('inspect_schema_health')
+                ->modalHeading(__('filament-schema-org::schema-org.health.modal_heading'))
+                ->modalSubmitAction(false)
+                ->modalContent(fn (Model $record): ViewContract => view(
+                    'filament-schema-org::components.validator-panel',
+                    ['result' => static::resolveValidation($record)],
+                )),
+        );
     }
 
     public static function resolveValidation(Model $record): ValidationResult
@@ -46,11 +57,11 @@ class SchemaHealthColumn extends TextColumn
         $result = static::resolveValidation($record);
 
         if ($result->status === SchemaHealthStatus::Missing) {
-            return 'No structured data configured';
+            return __('filament-schema-org::schema-org.health.tooltip_missing');
         }
 
         if ($result->isValid()) {
-            return 'Ready for Google Rich Results';
+            return __('filament-schema-org::schema-org.health.tooltip_valid');
         }
 
         $messages = array_map(

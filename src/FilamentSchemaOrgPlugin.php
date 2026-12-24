@@ -26,6 +26,12 @@ class FilamentSchemaOrgPlugin implements Plugin
 
     protected ?int $navigationSort = null;
 
+    protected bool $shouldUseFileUpload = false;
+
+    protected string $mediaDisk = 'public';
+
+    protected string $mediaDirectory = 'schema-org';
+
     public function getId(): string
     {
         return 'filament-schema-org';
@@ -99,6 +105,36 @@ class FilamentSchemaOrgPlugin implements Plugin
         return $this->navigationSort;
     }
 
+    public function useFileUpload(bool $condition = true, ?string $disk = null, ?string $directory = null): static
+    {
+        $this->shouldUseFileUpload = $condition;
+
+        if ($disk !== null && trim($disk) !== '') {
+            $this->mediaDisk = trim($disk);
+        }
+
+        if ($directory !== null && trim($directory) !== '') {
+            $this->mediaDirectory = trim($directory, '/');
+        }
+
+        return $this;
+    }
+
+    public function shouldUseFileUpload(): bool
+    {
+        return $this->shouldUseFileUpload;
+    }
+
+    public function getMediaDisk(): string
+    {
+        return $this->mediaDisk;
+    }
+
+    public function getMediaDirectory(): string
+    {
+        return $this->mediaDirectory;
+    }
+
     public function register(Panel $panel): void
     {
         if ($this->shouldRegisterResource) {
@@ -118,6 +154,12 @@ class FilamentSchemaOrgPlugin implements Plugin
     {
         if ($this->customSchemas !== []) {
             app(SchemaRegistry::class)->registerMany($this->customSchemas);
+        }
+
+        if ($this->shouldUseFileUpload) {
+            config()->set('schema-org.media.use_file_upload', true);
+            config()->set('schema-org.media.disk', $this->mediaDisk);
+            config()->set('schema-org.media.directory', $this->mediaDirectory);
         }
     }
 

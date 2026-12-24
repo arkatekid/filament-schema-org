@@ -6,10 +6,13 @@ namespace Arkatek\FilamentSchemaOrg\Widgets;
 
 use Arkatek\FilamentSchemaOrg\Enums\SchemaHealthStatus;
 use Arkatek\FilamentSchemaOrg\Models\SchemaMarkup;
+use Arkatek\FilamentSchemaOrg\Resources\SchemaMarkupResource;
 use Arkatek\FilamentSchemaOrg\Validation\RichResultsValidator;
+use Filament\Support\Icons\Heroicon;
 use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 use Illuminate\Support\Facades\Gate;
+use Throwable;
 
 class SchemaAuditWidget extends StatsOverviewWidget
 {
@@ -63,26 +66,53 @@ class SchemaAuditWidget extends StatsOverviewWidget
         ];
     }
 
+    protected static function resolveResourceUrl(string $tab = 'all'): ?string
+    {
+        try {
+            $panel = filament()->getCurrentPanel();
+
+            if ($panel === null) {
+                return null;
+            }
+
+            return SchemaMarkupResource::getUrl('index', ['tab' => $tab]);
+        } catch (Throwable) {
+            return null;
+        }
+    }
+
     /**
      * @return array<int, Stat>
      */
     protected function getStats(): array
     {
         $metrics = static::computeMetrics();
+        $healthyRate = $metrics['total'] > 0
+            ? (int) round(($metrics['valid'] / $metrics['total']) * 100)
+            : 0;
+        $indexUrl = static::resolveResourceUrl('all');
 
         return [
-            Stat::make('Active Schemas', (string) $metrics['total'])
-                ->description($metrics['inactive'] . ' inactive')
-                ->color('primary'),
-            Stat::make('Valid', (string) $metrics['valid'])
-                ->description('Ready for Rich Results')
-                ->color('success'),
-            Stat::make('Warnings', (string) $metrics['warnings'])
-                ->description('Missing recommended fields')
-                ->color('warning'),
-            Stat::make('Errors', (string) $metrics['errors'])
-                ->description('Missing required fields')
-                ->color('danger'),
+            Stat::make(__('filament-schema-org::schema-org.widget.active_schemas'), (string) $metrics['total'])
+                ->description(__('filament-schema-org::schema-org.widget.inactive_count', ['count' => $metrics['inactive']]))
+                ->descriptionIcon(Heroicon::OutlinedCodeBracketSquare)
+                ->color('primary')
+                ->url($indexUrl),
+            Stat::make(__('filament-schema-org::schema-org.widget.valid'), (string) $metrics['valid'])
+                ->description(__('filament-schema-org::schema-org.widget.valid_desc') . ' (' . __('filament-schema-org::schema-org.widget.health_rate', ['rate' => $healthyRate]) . ')')
+                ->descriptionIcon(Heroicon::OutlinedCheckCircle)
+                ->color('success')
+                ->url($indexUrl),
+            Stat::make(__('filament-schema-org::schema-org.widget.warnings'), (string) $metrics['warnings'])
+                ->description(__('filament-schema-org::schema-org.widget.warnings_desc'))
+                ->descriptionIcon(Heroicon::OutlinedExclamationTriangle)
+                ->color('warning')
+                ->url($indexUrl),
+            Stat::make(__('filament-schema-org::schema-org.widget.errors'), (string) $metrics['errors'])
+                ->description(__('filament-schema-org::schema-org.widget.errors_desc'))
+                ->descriptionIcon(Heroicon::OutlinedXCircle)
+                ->color('danger')
+                ->url($indexUrl),
         ];
     }
 }
