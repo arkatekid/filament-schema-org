@@ -2,6 +2,16 @@
 
 All notable changes to `filament-schema-org` will be documented in this file.
 
+## v1.1.0 - DX, Quality & Human-Friendly Forms - 2026-12-24
+
+- Added official Artisan CLI commands: `schema-org:install` (with `--seed` & `--force`), `make:schema-preset`, and `schema-org:cache-clear` (removed skeleton stub command)
+- Added Livewire testing helpers via `TestsFilamentSchemaOrg` (`assertSchemaScriptRendered`, `assertHasSchemaType`, `assertSchemaProperty`, `assertSchemaGraphValid`)
+- Migrated builder `.fso-*` styles to a CSP-safe compiled stylesheet (`resources/dist/filament-schema-org.css`) registered through `FilamentAsset::register()`, removing inline `<style>` tags
+- Added plain-language `helperText`, realistic `placeholder`, and comma-split `TagsInput` multi-value support (`sameAs`, `image`, `area_served`, `opening_hours`) across all 9 built-in presets with 100% EN & ID translation parity and backward-compatible hydration
+- Upgraded static analysis to PHPStan Level 8 (0 errors, empty baseline) and added a `>= 90%` Pest coverage gate job to GitHub Actions CI
+
+**Full Changelog**: https://github.com/arkatekid/filament-schema-org/compare/v1.0.2...v1.1.0
+
 ## v1.2.0 - Guided Forms & Smart Resource UX - 2026-12-24
 
 - Added Guided Preset Picker (`SchemaRegistry::richOptions()`) with plain-language descriptions and "Best for" badges in `SchemaOrgBuilder` and `SchemaMarkupResource`
